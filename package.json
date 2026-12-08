@@ -1,0 +1,74 @@
+{
+  "name": "shapeprint",
+  "author": "Joshua Heagle <joshuaheagle@gmail.com> (https://joshuaheagle.com)",
+  "description": "Describe the shape of any object or array (types, nullable fields, nested and circular references) as a flat, serializable list, and compare or merge shapes.",
+  "homepage": "https://github.com/jheagle/shapeprint#readme",
+  "keywords": [
+    "shape",
+    "schema",
+    "describe",
+    "descriptor",
+    "compare",
+    "infer",
+    "typescript"
+  ],
+  "version": "0.1.0",
+  "license": "GPL-3.0-or-later",
+  "bugs": {
+    "url": "https://github.com/jheagle/shapeprint/issues"
+  },
+  "scripts": {
+    "build": "gulp build",
+    "prepublishOnly": "npm run build",
+    "dev": "gulp",
+    "docs": "gulp docs",
+    "publish:bundle": "gulp copyFiles",
+    "release": "release-it",
+    "release:dry-run": "release-it --dry-run",
+    "test": "gulp testFull",
+    "test:quick": "gulp testQuick",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "watch": "gulp watchFull",
+    "watch:test": "gulp watchTest",
+    "lint": "gulp lint"
+  },
+  "devDependencies": {
+    "@babel/core": "^8.1.0",
+    "collect-your-stuff": "^2.3.0",
+    "gulp": "^5.0.1",
+    "js-build-tools": "^10.0.0",
+    "jsdoc": "^4.0.5",
+    "release-it": "^21.1.1",
+    "standard": "^17.1.2",
+    "test-filesystem": "^2.0.2",
+    "typedoc": "^0.28.20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jheagle/shapeprint.git"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "browser"
+  ],
+  "funding": "https://www.paypal.com/donate/?business=LRYR6SZRWKXVY&no_recurring=0&item_name=Let%27s+build+together+today+to+simplify+our+jobs+tomorrow.&currency_code=CAD",
+  "standard": {
+    "env": [
+      "jest"
+    ]
+  },
+  "dependencies": {
+    "core-js": "^3.51.0",
+    "regenerator-runtime": "^0.14.1",
+    "si-funciona": "^2.12.0"
+  },
+  "allowScripts": {
+    "core-js": false,
+    "core-js-pure": false,
+    "@parcel/watcher": false,
+    "unrs-resolver": false,
+    "esbuild": false
+  }
+}

@@ -37,14 +37,14 @@ const objectSchema = ({ details }: descriptor, limits: boolean): jsonSchema => {
  * // {
  * //   $schema: 'https://json-schema.org/draft/2020-12/schema',
  * //   $ref: '#/$defs/shape0',
- * //   $defs: { shape0: { type: 'object', properties: { id: { type: 'integer', minimum: 1, maximum: 1 } }, required: ['id'] } }
+ * //   $defs: { shape0: { type: 'object', properties: { id: { type: 'integer' } }, required: ['id'] } }
  * // }
  * @param descriptorMap - The description, from describeObjectMap.
  * @param options
- * @param options.limits - By default, numbers must be in the range that was seen, and text that had a few values must be
- * one of them. Set false when new data may differ.
+ * @param options.limits - Set true to also hold new data to what was seen: numbers to their range, and text that had a
+ * few values to one of them.
  */
-const toJsonSchema = (descriptorMap: descriptorMap, { limits = true }: toJsonSchemaOptions = {}): jsonSchema => ({
+const toJsonSchema = (descriptorMap: descriptorMap, { limits = false }: toJsonSchemaOptions = {}): jsonSchema => ({
   $schema: 'https://json-schema.org/draft/2020-12/schema',
   $ref: shapePointer(0),
   $defs: Object.fromEntries(descriptorMap.map((shape, index) => [

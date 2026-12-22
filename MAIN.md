@@ -126,15 +126,16 @@ toJsonSchema(describeObjectMap([{ id: 1, name: 'Ada' }, { id: 2 }]))
 //     shape0: { type: 'array', items: { $ref: '#/$defs/shape1' } },
 //     shape1: {
 //       type: 'object',
-//       properties: { id: { type: 'integer', minimum: 1, maximum: 2 }, name: { type: 'string' } },
+//       properties: { id: { type: 'integer' }, name: { type: 'string' } },
 //       required: ['id']
 //     }
 //   }
 // }
 ```
 
-- **New data may go past what was seen.** By default numbers must stay in the range seen, and text that had only a few
-  values must be one of them. Use `toJsonSchema(shape, { limits: false })` to check only the types and keys.
+- **It checks types and keys, not values.** To also hold new data to what was seen, use
+  `toJsonSchema(shape, { limits: true })`: numbers must then be in the range seen, and text that had only a few values
+  must be one of them.
 - Keys that weren't seen are allowed.
 - It describes the data as JSON: a key that was `undefined` isn't required, and a `Date` or other instance can be
   anything.

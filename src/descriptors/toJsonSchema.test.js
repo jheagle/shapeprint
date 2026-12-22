@@ -16,7 +16,7 @@ describe('toJsonSchema', () => {
         shape0: {
           type: 'object',
           properties: {
-            id: { type: 'integer', minimum: 1, maximum: 1 },
+            id: { type: 'integer' },
             name: { type: 'string' },
             admin: { type: 'boolean' },
             note: { type: 'null' }
@@ -63,19 +63,26 @@ describe('toJsonSchema', () => {
     expect(schemaOf([]).$defs.shape0).toEqual({ type: 'array' })
   })
 
-  test('has the format, the range and the few values that were seen', () => {
+  test('has the format, by its JSON Schema name', () => {
     expect(itemOf(['2024-01-02', null])).toEqual({ type: ['string', 'null'], format: 'date' })
     expect(itemOf(['2024-01-02T10:00:00Z']).format).toBe('date-time')
     expect(itemOf(['https://example.com']).format).toBe('uri')
-    expect(itemOf([1.5, 3])).toEqual({ type: 'number', minimum: 1.5, maximum: 3 })
-    expect(itemOf(['a', 'a', null])).toEqual({ type: ['string', 'null'], enum: ['a', null] })
-    expect(itemOf(['a', 'a', 5])).toEqual({ anyOf: [{ type: 'integer', minimum: 5, maximum: 5 }, { type: 'string', enum: ['a'] }] })
   })
 
-  test('limits: false leaves out the range and the few values', () => {
-    expect(itemOf([1, 3], { limits: false })).toEqual({ type: 'integer' })
-    expect(itemOf(['a', 'a', 5], { limits: false })).toEqual({ type: ['string', 'integer'] })
-    expect(itemOf(['2024-01-02'], { limits: false })).toEqual({ type: 'string', format: 'date' })
+  test('limits: true adds the range and the few values that were seen', () => {
+    const limits = { limits: true }
+    expect(itemOf([1.5, 3], limits)).toEqual({ type: 'number', minimum: 1.5, maximum: 3 })
+    expect(itemOf(['a', 'a', null], limits)).toEqual({ type: ['string', 'null'], enum: ['a', null] })
+    expect(itemOf(['a', 'a', 5], limits)).toEqual({ anyOf: [{ type: 'integer', minimum: 5, maximum: 5 }, { type: 'string', enum: ['a'] }] })
+  })
+
+  test('without limits, new data may go past what was seen', () => {
+    expect(itemOf([1, 3])).toEqual({ type: 'integer' })
+    expect(itemOf(['a', 'a', 5])).toEqual({ type: ['string', 'integer'] })
+    const orders = [{ id: 1, state: 'open' }, { id: 2, state: 'open' }]
+    const next = [{ id: 3, state: 'closed' }]
+    expect(validator(schemaOf(orders))(next)).toBe(true)
+    expect(validator(schemaOf(orders, { limits: true }))(next)).toBe(false)
   })
 
   test('describes the data as JSON writes it', () => {

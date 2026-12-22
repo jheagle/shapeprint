@@ -28,7 +28,7 @@ const plainTypes = ({ type, nullable, summary, empty, isReference, arrayReferenc
  * @param limits - Whether to hold values to the numbers' range and the few texts that were seen.
  * @returns The schema; null when JSON leaves all the values out (undefined, functions and symbols).
  */
-const detailToJsonSchema = (detail: descriptorDetail, limits: boolean = true): jsonSchema | null => {
+const detailToJsonSchema = (detail: descriptorDetail, limits: boolean = false): jsonSchema | null => {
   const { type, summary, empty, isInstance, arrayReference, objectReferences } = detail
   if (isInstance && type.includes('object')) {
     // An instance turns into JSON its own way (a Date becomes text), so anything goes; a function is left out

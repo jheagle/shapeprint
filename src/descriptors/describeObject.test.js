@@ -128,4 +128,14 @@ describe('describeObject', () => {
     expect(descriptor.complete).toBe(true)
     expect(descriptor.isArray).toBe(true)
   })
+
+  test('keeps each value of an array once, NaN included', () => {
+    expect(describeObject([1, NaN, 1, 'a', NaN]).details[0].value).toEqual([1, NaN, 'a'])
+  })
+
+  test('a very long array can be described', () => {
+    const { length, details } = describeObject(Array(200000).fill('a'))
+    expect(length).toBe(200000)
+    expect(details).toEqual([expect.objectContaining({ type: ['string'], value: ['a'] })])
+  })
 })

@@ -1,5 +1,5 @@
-import assignDescriptorDetail from './assignDescriptorDetail'
 import describeObjectDetail from './describeObjectDetail'
+import mergeDetails from './mergeDetails'
 import { objectKeys } from 'si-funciona'
 import { descriptor } from './samples/descriptor'
 import { descriptorDetail } from './samples/descriptorDetail'
@@ -25,12 +25,14 @@ const describeObject = (object: describeableObject): descriptor => {
     complete: false
   }
   const keys: Array<number | string> = objectKeys(object)
+  // An array's items share the first detail; they are merged into it together, at the end
+  const items: Array<descriptorDetail> = []
   for (let i = 0; i < keys.length; ++i) {
     const key: number | string = keys[i]
     // @ts-ignore
     const newDetail: descriptorDetail = describeObjectDetail(object[key], key, descriptor.length++)
     if (typeof key === 'number' && descriptor.details.length) {
-      descriptor.details[0] = assignDescriptorDetail(descriptor.details[0], newDetail)
+      items.push(newDetail)
       descriptor.keys = [0]
       if (newDetail.isReference) {
         descriptor.references = [0]
@@ -42,6 +44,9 @@ const describeObject = (object: describeableObject): descriptor => {
     if (newDetail.isReference) {
       descriptor.references.push(newDetail.index)
     }
+  }
+  if (items.length) {
+    descriptor.details[0] = mergeDetails([descriptor.details[0], ...items])
   }
   descriptor.isArray = Array.isArray(object)
   descriptor.complete = !descriptor.references.length

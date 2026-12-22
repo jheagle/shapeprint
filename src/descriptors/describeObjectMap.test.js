@@ -14,6 +14,9 @@ import {
   nodeTree
 } from 'test-filesystem'
 
+/** Only describeObjectMap adds summaries, so they are left out to compare with describeObject. */
+const withoutSummaries = map => map.map(shape => ({ ...shape, details: shape.details.map(detail => ({ ...detail, summary: null })) }))
+
 describe('describeObjectMap', () => {
   test('can produce structure matching sample with single string detail', () => {
     expect(describeObjectMap({ keyName: '' }, { keepValues: true }))
@@ -47,7 +50,8 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [],
-            discriminator: null
+            discriminator: null,
+            summary: null
           },
           {
             index: 1,
@@ -62,7 +66,8 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [0],
-            discriminator: null
+            discriminator: null,
+            summary: null
           }
         ],
         length: 2,
@@ -93,7 +98,8 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [],
-            discriminator: null
+            discriminator: null,
+            summary: null
           },
           {
             index: 1,
@@ -108,7 +114,8 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [0],
-            discriminator: null
+            discriminator: null,
+            summary: null
           },
           {
             index: 2,
@@ -123,7 +130,8 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [0],
-            discriminator: null
+            discriminator: null,
+            summary: null
           }
         ],
         length: 3,
@@ -154,7 +162,8 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [],
-            discriminator: null
+            discriminator: null,
+            summary: null
           },
           {
             index: 1,
@@ -169,7 +178,8 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [0],
-            discriminator: null
+            discriminator: null,
+            summary: null
           },
           {
             index: 2,
@@ -184,7 +194,8 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: 1,
             objectReferences: [],
-            discriminator: null
+            discriminator: null,
+            summary: null
           }
         ],
         length: 3,
@@ -210,7 +221,8 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [0],
-            discriminator: null
+            discriminator: null,
+            summary: null
           }
         ],
         length: 2,
@@ -241,7 +253,8 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [],
-            discriminator: null
+            discriminator: null,
+            summary: null
           },
           {
             index: 1,
@@ -256,7 +269,8 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [1],
-            discriminator: null
+            discriminator: null,
+            summary: null
           },
           {
             index: 2,
@@ -271,7 +285,8 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [],
-            discriminator: null
+            discriminator: null,
+            summary: null
           },
           {
             index: 3,
@@ -286,7 +301,8 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [],
-            discriminator: null
+            discriminator: null,
+            summary: null
           },
           {
             index: 4,
@@ -301,7 +317,8 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [],
-            discriminator: null
+            discriminator: null,
+            summary: null
           },
           {
             index: 5,
@@ -316,7 +333,8 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [],
-            discriminator: null
+            discriminator: null,
+            summary: null
           },
           {
             index: 6,
@@ -331,7 +349,8 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [],
-            discriminator: null
+            discriminator: null,
+            summary: null
           }
         ],
         length: 7,
@@ -365,7 +384,8 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [],
-            discriminator: null
+            discriminator: null,
+            summary: null
           },
           {
             index: 1,
@@ -380,7 +400,8 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [],
-            discriminator: null
+            discriminator: null,
+            summary: null
           }
         ],
         length: 2,
@@ -429,7 +450,8 @@ describe('describeObjectMap', () => {
           isInstance: false,
           arrayReference: null,
           objectReferences: [],
-          discriminator: null
+          discriminator: null,
+          summary: null
         },
         {
           index: 1,
@@ -444,7 +466,8 @@ describe('describeObjectMap', () => {
           isInstance: true,
           arrayReference: null,
           objectReferences: [],
-          discriminator: null
+          discriminator: null,
+          summary: null
         }
       ],
       length: 2,
@@ -475,7 +498,8 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [],
-            discriminator: null
+            discriminator: null,
+            summary: null
           },
           {
             index: 1,
@@ -490,7 +514,8 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [0],
-            discriminator: null
+            discriminator: null,
+            summary: null
           },
           {
             index: 2,
@@ -505,7 +530,8 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: 1,
             objectReferences: [],
-            discriminator: null
+            discriminator: null,
+            summary: null
           }
         ],
         length: 3,
@@ -531,7 +557,8 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [0],
-            discriminator: null
+            discriminator: null,
+            summary: null
           }
         ],
         length: 1, // of the array nearest the start: this node's own children
@@ -562,7 +589,8 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [],
-            discriminator: null
+            discriminator: null,
+            summary: null
           },
           {
             index: 1,
@@ -577,7 +605,8 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [0],
-            discriminator: null
+            discriminator: null,
+            summary: null
           },
           {
             index: 2,
@@ -592,7 +621,8 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [0],
-            discriminator: null
+            discriminator: null,
+            summary: null
           },
           {
             index: 3,
@@ -607,7 +637,8 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [0],
-            discriminator: null
+            discriminator: null,
+            summary: null
           },
           {
             index: 4,
@@ -622,7 +653,8 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: 1,
             objectReferences: [],
-            discriminator: null
+            discriminator: null,
+            summary: null
           }
         ],
         length: 5,
@@ -648,7 +680,8 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [0],
-            discriminator: null
+            discriminator: null,
+            summary: null
           }
         ],
         length: 2,
@@ -679,7 +712,8 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [],
-            discriminator: null
+            discriminator: null,
+            summary: null
           },
           {
             index: 1,
@@ -694,7 +728,8 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [0],
-            discriminator: null
+            discriminator: null,
+            summary: null
           },
           {
             index: 2,
@@ -709,7 +744,8 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: 1,
             objectReferences: [],
-            discriminator: null
+            discriminator: null,
+            summary: null
           },
           {
             index: 3,
@@ -724,7 +760,8 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [0],
-            discriminator: null
+            discriminator: null,
+            summary: null
           },
           {
             index: 4,
@@ -739,7 +776,8 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [0],
-            discriminator: null
+            discriminator: null,
+            summary: null
           }
         ],
         length: 5,
@@ -765,7 +803,8 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [0],
-            discriminator: null
+            discriminator: null,
+            summary: null
           }
         ],
         length: 2,
@@ -782,7 +821,7 @@ describe('describeObjectMap', () => {
 describe('describeObjectMap; with mapLimit', () => {
   test('will limit a map to one which is the same as a single descriptor within an array', () => {
     const result = describeObjectMap(multiReferenceObject, { mapLimit: 1 })
-    expect(result).toEqual([describeObject(multiReferenceObject)])
+    expect(withoutSummaries(result)).toEqual([describeObject(multiReferenceObject)])
     expect(result.length).toBe(1)
   })
 
@@ -804,7 +843,7 @@ describe('describeObjectMap; with mapLimit', () => {
 describe('describeObjectMap; with depthLimit', () => {
   test('with depth limit zero will be the same as single descriptor within an array', () => {
     const result = describeObjectMap(deepReferenceObject, { depthLimit: 0 })
-    expect(result).toEqual([describeObject(deepReferenceObject)])
+    expect(withoutSummaries(result)).toEqual([describeObject(deepReferenceObject)])
     expect(result.length).toBe(1)
   })
 
@@ -927,7 +966,7 @@ describe('describeObjectMap; fields with several shapes (DNP-5)', () => {
     const list = length => Array.from({ length }, (_, i) => i % 2
       ? { type: 'push', commits: i, by: { id: i } }
       : { type: 'comment', body: null, by: { id: i, name: 'x' } })
-    const withoutCounts = map => map.map(({ count, length, details, ...shape }) => ({ ...shape, details: details.map(({ count, ...detail }) => detail) }))
+    const withoutCounts = map => map.map(({ count, length, details, ...shape }) => ({ ...shape, details: details.map(({ count, summary, ...detail }) => detail) }))
     const map = describeObjectMap(list(5000))
     expect(withoutCounts(map)).toEqual(withoutCounts(describeObjectMap(list(4))))
     expect(map.map(({ count }) => count)).toEqual([1, 2500, 2500, 2500, 2500])
@@ -987,5 +1026,40 @@ describe('describeObjectMap; discriminator (DNP-6)', () => {
     copy.details[0].discriminator.shapes[0].values.push('x')
     expect(list.details[0].discriminator.shapes[0].values).toEqual(['push'])
     expect(assignDescriptor(list, list).details[0].discriminator).toBe(null)
+  })
+})
+
+describe('describeObjectMap; value summaries (DNP-7)', () => {
+  const orders = [
+    { id: 1, state: 'open', email: 'a@example.com', placed: '2024-01-02', total: 9.5, name: 'Ada' },
+    { id: 2, state: 'open', email: 'a@example.com', placed: '2024-01-03', total: 3, name: null }
+  ]
+  const summaries = (value, options) => Object.fromEntries(describeObjectMap(value, options).at(-1).details.map(({ key, summary }) => [key, summary]))
+  const none = { format: null, integer: null, minimum: null, maximum: null, values: null }
+
+  test('each detail sums up its text and numbers, from every object of the shape', () => {
+    expect(summaries(orders)).toEqual({
+      id: { ...none, integer: true, minimum: 1, maximum: 2 },
+      state: { ...none, values: ['open'] },
+      email: { ...none, format: 'email' },
+      placed: { ...none, format: 'date' },
+      total: { ...none, integer: false, minimum: 3, maximum: 9.5 },
+      name: null
+    })
+    expect(describeObjectMap(orders)[1].details.every(({ value }) => value.length === 0)).toBe(true)
+  })
+
+  test('maxValues limits the listed texts, or turns them off', () => {
+    const list = ['a', 'b', 'a', 'b']
+    expect(summaries(list)[0].values).toEqual(['a', 'b'])
+    expect(summaries(list, { maxValues: 1 })[0]).toBe(null)
+    expect(summaries(list, { maxValues: 0 })[0]).toBe(null)
+  })
+
+  test('a clone has its own copy; merging with another description drops it', () => {
+    const [list] = describeObjectMap(['a', 'a'])
+    cloneDescriptor(list).details[0].summary.values.push('x')
+    expect(list.details[0].summary.values).toEqual(['a'])
+    expect(assignDescriptor(list, list).details[0].summary).toBe(null)
   })
 })

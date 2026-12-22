@@ -82,7 +82,32 @@ log[0].details[0].discriminator
 Every object must have the key, no value may be in two shapes, and the values must repeat, so an id isn't mistaken for
 one. It is `null` when no key fits. These values are kept even without `keepValues`.
 
+## What the values look like
+
+Values are cleared by default. Each detail's `summary` keeps what is known about its text and numbers:
+
+```javascript
+const orders = describeObjectMap([
+  { state: 'open', placed: '2024-01-02', total: 9.5 }, { state: 'open', placed: '2024-01-03', total: 3 }
+])
+
+orders[1].details.map(({ summary }) => summary)
+// [
+//   { format: null, integer: null, minimum: null, maximum: null, values: ['open'] },
+//   { format: 'date', integer: null, minimum: null, maximum: null, values: null },
+//   { format: null, integer: false, minimum: 3, maximum: 9.5, values: null }
+// ]
+```
+
+- **`format`** is `date`, `timestamp`, `uuid`, `email` or `url` when every text has it. Dates are ISO 8601 only, and a
+  timestamp needs its offset.
+- **`integer`, `minimum` and `maximum`** describe the numbers.
+- **`values`** lists the different texts when there are at most 10 and each is seen twice on average. A field with a
+  format never lists them, but other private text that repeats, such as a name, can be listed. Change the 10 with
+  `maxValues`, or turn the list off with `describeObjectMap(data, { maxValues: 0 })`.
+
+`summary` is `null` when there is nothing to say. Merging descriptors drops it, and the `discriminator` too.
+
 ## Plans
 
-Next: value formats, `toJsonSchema()`, and
-json-fs-query's `INFER SCHEMA`.
+Next: `toJsonSchema()`, and json-fs-query's `INFER SCHEMA`.

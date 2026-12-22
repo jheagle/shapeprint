@@ -12,11 +12,12 @@ const cloneDescriptorDetail = (originalDetail: descriptorDetail): descriptorDeta
     // @ts-ignore
     copyDetail[key] = Array.isArray(originalDetail[key]) ? originalDetail[key].map((value: any): any => value) : originalDetail[key]
   })
-  const { discriminator } = originalDetail
+  const { discriminator, summary } = originalDetail
   return <descriptorDetail>Object.assign(copyDetail, {
     discriminator: discriminator
       ? { key: discriminator.key, shapes: discriminator.shapes.map(({ reference, values }) => ({ reference, values: [...values] })) }
-      : null
+      : null,
+    summary: summary ? { ...summary, values: summary.values ? [...summary.values] : null } : null
   })
 }
 

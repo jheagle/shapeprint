@@ -30,6 +30,7 @@ import describeObjectMap from './descriptors/describeObjectMap'
 import describeObjectDetail from './descriptors/describeObjectDetail'
 import nextReference from './descriptors/nextReference'
 import sameDescriptor from './descriptors/sameDescriptor'
+import toJsonSchema from './descriptors/toJsonSchema'
 
 export {
   assignDescriptor,
@@ -43,7 +44,8 @@ export {
   describeObjectMap,
   describeObjectDetail,
   nextReference,
-  sameDescriptor
+  sameDescriptor,
+  toJsonSchema
 }
 
 export default {
@@ -58,5 +60,6 @@ export default {
   describeObjectMap,
   describeObjectDetail,
   nextReference,
-  sameDescriptor
+  sameDescriptor,
+  toJsonSchema
 }

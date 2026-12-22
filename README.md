@@ -113,6 +113,36 @@ orders[1].details.map(({ summary }) => summary)
 
 `summary` is `null` when there is nothing to say. Merging descriptors drops it, and the `discriminator` too.
 
+## JSON Schema
+
+`toJsonSchema` turns a description into a [JSON Schema](https://json-schema.org) (draft 2020-12) that the data fits:
+
+```javascript
+import { describeObjectMap, toJsonSchema } from 'shapeprint'
+
+toJsonSchema(describeObjectMap([{ id: 1, name: 'Ada' }, { id: 2 }]))
+// {
+//   $schema: 'https://json-schema.org/draft/2020-12/schema',
+//   $ref: '#/$defs/shape0',
+//   $defs: {
+//     shape0: { type: 'array', items: { $ref: '#/$defs/shape1' } },
+//     shape1: {
+//       type: 'object',
+//       properties: { id: { type: 'integer', minimum: 1, maximum: 2 }, name: { type: 'string' } },
+//       required: ['id']
+//     }
+//   }
+// }
+```
+
+- **New data may go past what was seen.** By default numbers must stay in the range seen, and text that had only a few
+  values must be one of them. Use `toJsonSchema(shape, { limits: false })` to check only the types and keys.
+- Keys that weren't seen are allowed.
+- It describes the data as JSON: a key that was `undefined` isn't required, and a `Date` or other instance can be
+  anything.
+- `format` is a hint, as the draft has it. A validator told to enforce it may be stricter than `summary.format`, such as
+  about a timestamp without seconds.
+
 ## Plans
 
-Next: `toJsonSchema()`, and json-fs-query's `INFER SCHEMA`.
+Next: what a JSON Schema can't hold (counts and discriminators), beside it, and json-fs-query's `INFER SCHEMA`.

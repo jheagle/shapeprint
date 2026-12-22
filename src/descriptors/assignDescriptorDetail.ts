@@ -21,13 +21,10 @@ const assignDescriptorDetail = (originalDetail: descriptorDetail, ...details: Ar
     existingDetail.isReference = existingDetail.isReference || newDetail.isReference
     existingDetail.isInstance = existingDetail.isInstance || newDetail.isInstance
     existingDetail.arrayReference = [existingDetail.arrayReference, newDetail.arrayReference].find(ref => typeof ref === 'number')
-    existingDetail.objectReference = [existingDetail.objectReference, newDetail.objectReference].find(ref => typeof ref === 'number')
+    existingDetail.objectReferences = uniqueArray([...existingDetail.objectReferences, ...newDetail.objectReferences])
     existingDetail.arrayReference = (typeof existingDetail.arrayReference === 'undefined')
       ? null
       : existingDetail.arrayReference
-    existingDetail.objectReference = (typeof existingDetail.objectReference === 'undefined')
-      ? null
-      : existingDetail.objectReference
     return existingDetail
   }, cloneDescriptorDetail(originalDetail))
 

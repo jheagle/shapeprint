@@ -33,7 +33,26 @@ compareDescriptor(shape[0], describeObjectMap({ id: 2, items: [{ sku: 'B2', qty:
 compareDescriptor(shape[0], describeObjectMap({ name: 'Ada' })[0])
 ```
 
+## Several shapes in one field
+
+Each detail lists the shapes its objects have in `objectReferences` (positions in the flat list), and the one array shape
+it has in `arrayReference`.
+
+```javascript
+const events = describeObjectMap([{ type: 'push', commits: 3 }, { type: 'comment', body: 'hi' }])
+
+events[0].details[0].objectReferences // [1, 2]
+events[1].keys // ['type', 'commits']
+events[2].keys // ['type', 'body']
+```
+
+- **In the same field** (a list's items, or one key across similar objects), objects are one shape when one's keys are
+  all in the other, with the rest `optional`. When each has a key the other lacks, they are two shapes.
+- **Different fields** share a shape only when the keys and types are the same. `null` fits any type.
+
+A small object whose keys are in several shapes joins the one with the most keys.
+
 ## Plans
 
-Next: compare arrays by the shape of their items, and let one field have several shapes (a union). Later: how often each
-key appears, the field that tells shapes apart, value formats, `toJsonSchema()`, and json-fs-query's `INFER SCHEMA`.
+Next: how often each key appears, and the field that tells shapes apart. Later: value formats, `toJsonSchema()`, and
+json-fs-query's `INFER SCHEMA`.

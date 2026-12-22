@@ -5,24 +5,30 @@ import { descriptor } from './samples/descriptor'
 import { descriptorDetail } from './samples/descriptorDetail'
 import { descriptorMap } from './samples/descriptorMap'
 
-type itemShapes = { object: descriptor | null, array: descriptor | null }
+type itemShapes = { object: Array<descriptor>, array: Array<descriptor> }
+
+/** One of each: the descriptors whose keys and types differ. */
+const uniqueShapes = (descriptors: Array<descriptor>): Array<descriptor> => [...new Map(descriptors.map(
+  (item: descriptor): [string, descriptor] => [JSON.stringify(item.details.map(({ key, type }) => [key, type])), item]
+)).values()]
 
 /**
- * Find the shapes of an array's items: the descriptor its objects point to and the one its nested arrays point to.
- * Uses the map's descriptor when the item detail already references one, or else describes the item values the
- * detail still holds. A shape is null when it can't be known (no reference and the values were cleared).
+ * Find the shapes of an array's items: the descriptors its objects point to and the one its nested arrays point to.
+ * Uses the map's descriptors when the item detail already references them, or else describes the item values the
+ * detail still holds. A list is empty when the shapes can't be known (no reference and the values were cleared).
  * @param arrayDescriptor - The array's descriptor (its items share the one detail, key 0).
  * @param map - The descriptors described so far, if any.
  */
 const findItemShapes = (arrayDescriptor: descriptor, map: descriptorMap): itemShapes => {
   const itemDetail: descriptorDetail = arrayDescriptor.details[0]
-  const describeValues = (values: Array<any>): descriptor | null => values.length
-    ? assignDescriptor(describeObject(values[0]), ...values.slice(1).map(value => describeObject(value)))
-    : null
   const nested: Array<any> = itemDetail.value.filter((value: any): boolean => isCloneable(value) && !emptyObject(value))
+  const mappedObjects: Array<descriptor> = itemDetail.objectReferences.map(reference => map[reference]).filter(Boolean)
+  const mappedArray: descriptor | undefined = map[itemDetail.arrayReference]
+  const [firstArray, ...arrays]: Array<descriptor> = nested.filter(value => Array.isArray(value)).map(value => describeObject(value))
+  const describedArrays: Array<descriptor> = firstArray ? [assignDescriptor(firstArray, ...arrays)] : []
   return {
-    object: map[itemDetail.objectReference] ?? describeValues(nested.filter(value => !Array.isArray(value))),
-    array: map[itemDetail.arrayReference] ?? describeValues(nested.filter(value => Array.isArray(value)))
+    object: mappedObjects.length ? mappedObjects : uniqueShapes(nested.filter(value => !Array.isArray(value)).map(value => describeObject(value))),
+    array: mappedArray ? [mappedArray] : describedArrays
   }
 }
 
@@ -55,15 +61,17 @@ const compareShapes = (descriptor1: descriptor, descriptor2: descriptor, map: de
   const items1: itemShapes = findItemShapes(descriptor1, map)
   const items2: itemShapes = findItemShapes(descriptor2, map)
   const nextSeen: Array<[descriptor, descriptor]> = [...seen, [descriptor1, descriptor2]]
-  return (['object', 'array'] as const).every((kind): boolean => !items1[kind] || !items2[kind] ||
-    compareShapes(items1[kind], items2[kind], map, nextSeen))
+  // Each shape on one side needs a match on the other
+  const matches = (shapes: Array<descriptor>, others: Array<descriptor>): boolean =>
+    shapes.every(shape => others.some(other => compareShapes(shape, other, map, nextSeen)))
+  return (['object', 'array'] as const).every((kind): boolean => !items1[kind].length || !items2[kind].length ||
+    (matches(items1[kind], items2[kind]) && matches(items2[kind], items1[kind])))
 }
 
 /**
  * Check if two descriptors are the same or similar, in that the smaller one's keys are all present in the larger
- * one and their types line up - used to detect when a newly-described value actually matches a descriptor already
- * in the map, so it can be pointed at instead of creating a duplicate. Arrays also compare the shapes of their
- * items, so two arrays of differently-shaped objects are not the same.
+ * one and their types line up. (describeObjectMap is stricter when it decides whether two fields share a shape.) Arrays
+ * also compare the shapes of their items, so two arrays of differently-shaped objects are not the same.
  * @param descriptor1 - The first descriptor to compare.
  * @param descriptor2 - The second descriptor to compare.
  * @param map - The descriptors described so far, where an array's items' shapes are found once they are

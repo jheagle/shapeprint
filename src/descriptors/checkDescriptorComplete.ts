@@ -13,7 +13,7 @@ const checkDescriptorComplete = (descriptor: descriptor): descriptor => <descrip
     .every(
       (refId: number): boolean => [
         descriptor.details[refId].arrayReference,
-        descriptor.details[refId].objectReference
+        ...descriptor.details[refId].objectReferences
       ].some((ref: number): boolean => typeof ref === 'number')
     ),
   descriptor

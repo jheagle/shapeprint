@@ -102,7 +102,7 @@ describe('compareDescriptor; arrays of objects (DNP-4)', () => {
     const map = [describeObject({ id: 1, login: 'a' })]
     const described = describeObject([{ id: 1, login: 'a' }])
     described.details[0].value = []
-    described.details[0].objectReference = 0
+    described.details[0].objectReferences = [0]
     expect(compareDescriptor(described, describeObject([{ id: 2, login: 'b' }]), map)).toBe(true)
     expect(compareDescriptor(described, describeObject([{ name: 'c' }]), map)).toBe(false)
   })

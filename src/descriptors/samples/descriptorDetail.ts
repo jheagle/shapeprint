@@ -9,7 +9,7 @@ export type descriptorDetail = {
   isReference: boolean,
   isInstance: boolean,
   arrayReference: number | null,
-  objectReference: number | null,
+  objectReferences: Array<number>,
 }
 
 const descriptorDetailSample: descriptorDetail = {
@@ -23,7 +23,7 @@ const descriptorDetailSample: descriptorDetail = {
   isReference: false,
   isInstance: false,
   arrayReference: null,
-  objectReference: null
+  objectReferences: []
 }
 
 export default descriptorDetailSample

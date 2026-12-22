@@ -1,15 +1,30 @@
 import assignDescriptor from './assignDescriptor'
 import checkClearValues from './checkClearValues'
 import checkDescriptorComplete from './checkDescriptorComplete'
-import compareDescriptor from './compareDescriptor'
 import describeObject, { describeableObject } from './describeObject'
-import nextReference from './nextReference'
-import sameDescriptor from './sameDescriptor'
+import findCircularKeys from './findCircularKeys'
+import findValues, { foundValue } from './findValues'
+import groupByShape from './groupByShape'
 import { descriptor } from './samples/descriptor'
 import { descriptorDetail } from './samples/descriptorDetail'
 import { descriptorMap } from './samples/descriptorMap'
 
 type describeObjectMapOptions = { mapLimit?: number, depthLimit?: number, keepValues?: boolean }
+
+/** A value's descriptor with no values in it: merging many is slow when each merge compares every value so far. */
+const describeWithoutValues = (value: describeableObject): descriptor => {
+  const described: descriptor = describeObject(value)
+  described.details.forEach((detail: descriptorDetail): void => { detail.value = [] })
+  return described
+}
+
+/** The values a found object or array has at a key (an array's items are all at key 0). */
+const valuesAt = ({ value, isArray, types }: foundValue, key: number | string): Array<any> => {
+  if (isArray && key === 0) {
+    return [...value]
+  }
+  return types.has(key) ? [value[key]] : []
+}
 
 /**
  * Trace out the entire object including nested objects, producing a flat descriptorMap - see the
@@ -26,6 +41,10 @@ type describeObjectMapOptions = { mapLimit?: number, depthLimit?: number, keepVa
  * // descriptorMap[1], which separately describes that nested array. descriptorMap[1]'s own `length` (2) reflects
  * // the array's actual length, but `keys` has only one entry (0) since both elements share the same type
  * // ('string') and are described together by a single, representative descriptorDetail.
+ *
+ * A field can have several shapes, listed in its `objectReferences`: a list of `{ type, commits }` and `{ type, body }`
+ * objects has two. When one object's keys are all in the other they are one shape instead, with the rest optional.
+ * Different fields point to the same shape only when its keys and types are the same.
  * @param object - The real object or array to describe.
  * @param options
  * @param options.mapLimit - Stop describing further nested references once the map reaches
@@ -40,72 +59,51 @@ const describeObjectMap = (object: describeableObject, {
   depthLimit = -1,
   keepValues = false
 }: describeObjectMapOptions = {}): descriptorMap => {
-  const descriptorMap: descriptorMap = [describeObject(object)]
-  descriptorMap[0].index = 0
-  const describeReferences = (descriptor: descriptor, currentDetail: descriptorDetail | null, limit: number = -1, returnCallback = (returnMap: descriptorMap): descriptorMap => returnMap): descriptorMap => {
-    let index: number = descriptorMap.length
-    const nextRef: number = currentDetail ? nextReference(descriptor, currentDetail.index) : undefined
-    const nextDetail: descriptorDetail = (typeof nextRef !== 'undefined') ? descriptor.details[nextRef] : null
-    if (currentDetail) {
-      const vals = descriptor.isArray ? currentDetail.value : [currentDetail.value[currentDetail.value.length - 1]]
-      vals.forEach((val: any): descriptorMap => {
-        const tempDescriptor = describeObject(val)
-        const existingDescriptorIndex = descriptorMap.findIndex(existingDescriptor => compareDescriptor(tempDescriptor, existingDescriptor, descriptorMap))
-        if (existingDescriptorIndex >= 0) {
-          index = existingDescriptorIndex
-          if (tempDescriptor.length && sameDescriptor(tempDescriptor, descriptorMap[existingDescriptorIndex])) {
-            currentDetail.circular = true
-            descriptor.details[currentDetail.index] = currentDetail
-          }
+  const found: Array<foundValue> = findValues(object, depthLimit)
+  const circularKeys: Array<Set<number | string>> = findCircularKeys(found)
+  const groupOf: Array<number> = groupByShape(found)
+  const members: Map<number, Array<number>> = new Map()
+  groupOf.forEach((group, position) => {
+    if (!members.has(group)) {
+      members.set(group, [])
+    }
+    members.get(group).push(position)
+  })
+
+  const descriptorMap: descriptorMap = []
+  const indexes: Map<number, number> = new Map()
+  // Number a group's shape the first time it is reached; undefined once the map is full
+  const describeGroup = (group: number): number | undefined => {
+    if (indexes.has(group) || (descriptorMap.length && descriptorMap.length >= mapLimit)) {
+      return indexes.get(group)
+    }
+    const index: number = descriptorMap.length
+    indexes.set(group, index)
+    descriptorMap[index] = Object.assign(
+      members.get(group).map(position => describeWithoutValues(found[position].value)).reduce((merged, next) => assignDescriptor(merged, next)),
+      { index }
+    )
+    descriptorMap[index].details.forEach((detail: descriptorDetail): void => {
+      detail.value = [...new Set(members.get(group).flatMap(position => valuesAt(found[position], detail.key)))]
+      const nested: Array<number> = members.get(group).flatMap(position => found[position].nested.get(detail.key) ?? [])
+      detail.circular = members.get(group).some(position => circularKeys[position].has(detail.key))
+      new Set(nested.map(position => groupOf[position])).forEach((nestedGroup: number): void => {
+        const reference: number | undefined = describeGroup(nestedGroup)
+        if (typeof reference === 'undefined') {
+          return
         }
-        if (index >= mapLimit) {
-          return descriptorMap
-        }
-        if (limit === 0) {
-          return descriptorMap
-        }
-        if (tempDescriptor.isArray) {
-          index = currentDetail.arrayReference ?? index
-          descriptor.details[currentDetail.index].arrayReference = index
+        if (found[nestedGroup].isArray) {
+          detail.arrayReference = reference
         } else {
-          index = currentDetail.objectReference ?? index
-          descriptor.details[currentDetail.index].objectReference = index
-        }
-        tempDescriptor.index = index
-        if (existingDescriptorIndex < 0) {
-          descriptorMap[index] = descriptorMap[index]
-            ? assignDescriptor(descriptorMap[index], tempDescriptor)
-            : tempDescriptor
-        }
-        descriptorMap[descriptor.index] = assignDescriptor(descriptorMap[descriptor.index], descriptor)
-        currentDetail = descriptorMap[descriptor.index].details.find(
-          detail => detail.key === currentDetail.key
-        )
-        if (!currentDetail.circular) {
-          const newReference: number = nextReference(tempDescriptor, -1)
-          const newDetail: descriptorDetail | null = (typeof newReference !== 'undefined') ? tempDescriptor.details[newReference] : null
-          return describeReferences(tempDescriptor, newDetail, --limit, (returnMap: descriptorMap): descriptorMap => describeReferences(descriptor, nextDetail, --limit)
-          )
+          detail.objectReferences.push(reference)
         }
       })
-    }
-    descriptorMap[descriptor.index] = assignDescriptor(
-      descriptorMap[descriptor.index],
-      checkDescriptorComplete(descriptor)
-    )
-    descriptorMap[descriptor.index] = checkClearValues(descriptorMap[descriptor.index], keepValues)
-    return nextDetail
-      ? describeReferences(descriptor, nextDetail, --limit)
-      : returnCallback(descriptorMap)
+    })
+    descriptorMap[index] = checkClearValues(checkDescriptorComplete(descriptorMap[index]), keepValues)
+    return index
   }
-  const descriptor: descriptor = descriptorMap[0]
-  const currentReference: number = nextReference(descriptor, -1)
-  if (typeof currentReference === 'undefined') {
-    descriptorMap[0] = assignDescriptor(descriptorMap[0], checkDescriptorComplete(descriptor))
-    descriptorMap[0] = checkClearValues(descriptorMap[0], keepValues)
-    return descriptorMap
-  }
-  return describeReferences(descriptor, descriptor.details[currentReference], depthLimit)
+  describeGroup(0)
+  return descriptorMap
 }
 
 export default describeObjectMap

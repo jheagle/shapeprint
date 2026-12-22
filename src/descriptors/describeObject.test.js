@@ -51,6 +51,7 @@ describe('describeObject', () => {
       isInstance: false,
       arrayReference: null,
       objectReferences: [],
+      empty: [],
       discriminator: null,
       summary: null
     })
@@ -67,6 +68,7 @@ describe('describeObject', () => {
       isInstance: false,
       arrayReference: null,
       objectReferences: [],
+      empty: [],
       discriminator: null,
       summary: null
     })
@@ -83,6 +85,7 @@ describe('describeObject', () => {
       isInstance: false,
       arrayReference: null,
       objectReferences: [],
+      empty: [],
       discriminator: null,
       summary: null
     })
@@ -99,6 +102,7 @@ describe('describeObject', () => {
       isInstance: false,
       arrayReference: null,
       objectReferences: [],
+      empty: [],
       discriminator: null,
       summary: null
     })
@@ -115,6 +119,7 @@ describe('describeObject', () => {
       isInstance: false,
       arrayReference: null,
       objectReferences: [],
+      empty: [],
       discriminator: null,
       summary: null
     })
@@ -140,6 +145,7 @@ describe('describeObject', () => {
       isInstance: false,
       arrayReference: null,
       objectReferences: [],
+      empty: [],
       discriminator: null,
       summary: null
     })

@@ -1,4 +1,5 @@
 import { emptyObject, isCloneable, isInstanceObject } from 'si-funciona'
+import findEmptyKind, { emptyKind } from './findEmptyKind'
 import { descriptorDetail } from './samples/descriptorDetail'
 
 /**
@@ -11,6 +12,7 @@ import { descriptorDetail } from './samples/descriptorDetail'
  */
 const describeObjectDetail = (value: any, key: number | string = 0, index: number = 0): descriptorDetail => {
   const type: string = (typeof value)
+  const empty: emptyKind | null = findEmptyKind(value)
   return {
     index,
     key,
@@ -24,6 +26,7 @@ const describeObjectDetail = (value: any, key: number | string = 0, index: numbe
     isInstance: isInstanceObject(value),
     arrayReference: null,
     objectReferences: [],
+    empty: empty ? [empty] : [],
     discriminator: null,
     summary: null
   }

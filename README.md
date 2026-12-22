@@ -54,6 +54,9 @@ events[2].keys // ['type', 'body']
 
 A small object whose keys are in several shapes joins the one with the most keys.
 
+An empty `[]` or `{}` has no shape to point to, so the detail lists it in `empty` instead: `['array']`, `['object']` or
+both.
+
 ## Counts
 
 `count` on a shape is how many objects have it, and on a detail how many of those have the key. For an array, the detail

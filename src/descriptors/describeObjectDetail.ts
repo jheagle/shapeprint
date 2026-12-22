@@ -18,6 +18,7 @@ const describeObjectDetail = (value: any, key: number | string = 0, index: numbe
     value: [value],
     nullable: value === null,
     optional: false,
+    count: 1,
     circular: false,
     isReference: isCloneable(value) && !emptyObject(value),
     isInstance: isInstanceObject(value),

@@ -19,6 +19,7 @@ const describeObject = (object: describeableObject): descriptor => {
     index: 0,
     details: [],
     length: 0,
+    count: 1,
     keys: [],
     references: [],
     isArray: false,

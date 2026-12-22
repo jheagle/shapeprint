@@ -15,6 +15,8 @@ const cloneDescriptor = (originalMap: descriptor): descriptor => {
   // @ts-ignore
   copyMap['length'] = originalMap.length
   // @ts-ignore
+  copyMap['count'] = originalMap.count
+  // @ts-ignore
   copyMap['keys'] = originalMap.keys.map(key => key)
   // @ts-ignore
   copyMap['references'] = originalMap.references.map(reference => reference)

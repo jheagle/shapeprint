@@ -11,6 +11,7 @@ const mergeDetails = (details: Array<descriptorDetail>): descriptorDetail => Obj
   value: [...new Set(details.flatMap(detail => detail.value))],
   nullable: details.some(detail => detail.nullable),
   optional: details.some(detail => detail.optional),
+  count: details.reduce((sum, detail) => sum + detail.count, 0),
   circular: details.some(detail => detail.circular),
   isReference: details.some(detail => detail.isReference),
   isInstance: details.some(detail => detail.isInstance),

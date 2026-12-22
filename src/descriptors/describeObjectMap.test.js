@@ -43,7 +43,7 @@ describe('describeObjectMap', () => {
             isReference: false,
             isInstance: false,
             arrayReference: null,
-            objectReference: null
+            objectReferences: []
           },
           {
             index: 1,
@@ -56,7 +56,7 @@ describe('describeObjectMap', () => {
             isReference: true,
             isInstance: false,
             arrayReference: null,
-            objectReference: 0
+            objectReferences: [0]
           }
         ],
         length: 2,
@@ -84,7 +84,7 @@ describe('describeObjectMap', () => {
             isReference: false,
             isInstance: false,
             arrayReference: null,
-            objectReference: null
+            objectReferences: []
           },
           {
             index: 1,
@@ -97,7 +97,7 @@ describe('describeObjectMap', () => {
             isReference: true,
             isInstance: false,
             arrayReference: null,
-            objectReference: 0
+            objectReferences: [0]
           },
           {
             index: 2,
@@ -110,7 +110,7 @@ describe('describeObjectMap', () => {
             isReference: true,
             isInstance: false,
             arrayReference: null,
-            objectReference: 0
+            objectReferences: [0]
           }
         ],
         length: 3,
@@ -138,7 +138,7 @@ describe('describeObjectMap', () => {
             isReference: false,
             isInstance: false,
             arrayReference: null,
-            objectReference: null
+            objectReferences: []
           },
           {
             index: 1,
@@ -151,7 +151,7 @@ describe('describeObjectMap', () => {
             isReference: true,
             isInstance: false,
             arrayReference: null,
-            objectReference: 0
+            objectReferences: [0]
           },
           {
             index: 2,
@@ -164,7 +164,7 @@ describe('describeObjectMap', () => {
             isReference: true,
             isInstance: false,
             arrayReference: 1,
-            objectReference: null
+            objectReferences: []
           }
         ],
         length: 3,
@@ -187,7 +187,7 @@ describe('describeObjectMap', () => {
             isReference: true,
             isInstance: false,
             arrayReference: null,
-            objectReference: 0
+            objectReferences: [0]
           }
         ],
         length: 2,
@@ -215,7 +215,7 @@ describe('describeObjectMap', () => {
             isReference: false,
             isInstance: false,
             arrayReference: null,
-            objectReference: null
+            objectReferences: []
           },
           {
             index: 1,
@@ -228,7 +228,7 @@ describe('describeObjectMap', () => {
             isReference: true,
             isInstance: false,
             arrayReference: null,
-            objectReference: 1
+            objectReferences: [1]
           },
           {
             index: 2,
@@ -241,7 +241,7 @@ describe('describeObjectMap', () => {
             isReference: false,
             isInstance: false,
             arrayReference: null,
-            objectReference: null
+            objectReferences: []
           },
           {
             index: 3,
@@ -254,7 +254,7 @@ describe('describeObjectMap', () => {
             isReference: false,
             isInstance: false,
             arrayReference: null,
-            objectReference: null
+            objectReferences: []
           },
           {
             index: 4,
@@ -267,7 +267,7 @@ describe('describeObjectMap', () => {
             isReference: false,
             isInstance: false,
             arrayReference: null,
-            objectReference: null
+            objectReferences: []
           },
           {
             index: 5,
@@ -280,7 +280,7 @@ describe('describeObjectMap', () => {
             isReference: false,
             isInstance: false,
             arrayReference: null,
-            objectReference: null
+            objectReferences: []
           },
           {
             index: 6,
@@ -293,7 +293,7 @@ describe('describeObjectMap', () => {
             isReference: false,
             isInstance: false,
             arrayReference: null,
-            objectReference: null
+            objectReferences: []
           }
         ],
         length: 7,
@@ -324,7 +324,7 @@ describe('describeObjectMap', () => {
             isReference: false,
             isInstance: false,
             arrayReference: null,
-            objectReference: null
+            objectReferences: []
           },
           {
             index: 1,
@@ -337,7 +337,7 @@ describe('describeObjectMap', () => {
             isReference: false,
             isInstance: false,
             arrayReference: null,
-            objectReference: null
+            objectReferences: []
           }
         ],
         length: 2,
@@ -349,219 +349,22 @@ describe('describeObjectMap', () => {
     ])
   })
 
-  test('ensure domItem with child items can be mapped', () => {
-    expect(describeObjectMap(domItem)).toEqual([
-      {
-        index: 0,
-        details: [
-          {
-            index: 0,
-            key: 0,
-            type: ['object'],
-            value: [],
-            nullable: false,
-            optional: false,
-            circular: false,
-            isReference: true,
-            isInstance: false,
-            arrayReference: null,
-            objectReference: 1
-          }
-        ],
-        length: 1,
-        keys: [0],
-        references: [0],
-        isArray: true,
-        complete: true
-      },
-      {
-        index: 1,
-        details: [
-          {
-            index: 0,
-            key: 'attributes',
-            type: ['object'],
-            value: [],
-            nullable: false,
-            optional: false,
-            circular: false,
-            isReference: true,
-            isInstance: false,
-            arrayReference: null,
-            objectReference: 2
-          },
-          {
-            index: 1,
-            key: 'axis',
-            type: ['string'],
-            value: [],
-            nullable: false,
-            optional: false,
-            circular: false,
-            isReference: false,
-            isInstance: false,
-            arrayReference: null,
-            objectReference: null
-          },
-          {
-            index: 2,
-            key: 'children',
-            type: ['object'],
-            value: [],
-            nullable: false,
-            optional: false,
-            circular: false,
-            isReference: true,
-            isInstance: false,
-            arrayReference: 0,
-            objectReference: null
-          },
-          {
-            index: 3,
-            key: 'element',
-            type: ['object'],
-            value: [],
-            nullable: true,
-            optional: false,
-            circular: false,
-            isReference: false,
-            isInstance: false,
-            arrayReference: null,
-            objectReference: null
-          },
-          {
-            index: 4,
-            key: 'eventListeners',
-            type: ['object'],
-            value: [],
-            nullable: false,
-            optional: false,
-            circular: false,
-            isReference: false,
-            isInstance: false,
-            arrayReference: null,
-            objectReference: null
-          },
-          {
-            index: 5,
-            key: 'parentItem',
-            type: ['object'],
-            value: [],
-            nullable: false,
-            optional: false,
-            circular: false,
-            isReference: false,
-            isInstance: false,
-            arrayReference: null,
-            objectReference: null
-          },
-          {
-            index: 6,
-            key: 'tagName',
-            type: ['string'],
-            value: [],
-            nullable: false,
-            optional: false,
-            circular: false,
-            isReference: false,
-            isInstance: false,
-            arrayReference: null,
-            objectReference: null
-          },
-          {
-            index: 7,
-            key: 'hasShip',
-            type: ['boolean'],
-            value: [],
-            nullable: false,
-            optional: true,
-            circular: false,
-            isReference: false,
-            isInstance: false,
-            arrayReference: null,
-            objectReference: null
-          },
-          {
-            index: 8,
-            key: 'isHit',
-            type: ['boolean'],
-            value: [],
-            nullable: false,
-            optional: true,
-            circular: false,
-            isReference: false,
-            isInstance: false,
-            arrayReference: null,
-            objectReference: null
-          },
-          {
-            index: 9,
-            key: 'point',
-            type: ['object'],
-            value: [],
-            nullable: false,
-            optional: true,
-            circular: false,
-            isReference: false,
-            isInstance: false,
-            arrayReference: null,
-            objectReference: null
-          }
-        ],
-        length: 10,
-        keys: [
-          'attributes',
-          'axis',
-          'children',
-          'element',
-          'eventListeners',
-          'parentItem',
-          'tagName',
-          'hasShip',
-          'isHit',
-          'point'
-        ],
-        references: [0, 2],
-        isArray: false,
-        complete: true
-      },
-      {
-        index: 2,
-        details: [
-          {
-            index: 0,
-            key: 'className',
-            type: ['string'],
-            value: [],
-            nullable: false,
-            optional: true,
-            circular: false,
-            isReference: false,
-            isInstance: false,
-            arrayReference: null,
-            objectReference: null
-          },
-          {
-            index: 1,
-            key: 'style',
-            type: ['object'],
-            value: [],
-            nullable: false,
-            optional: false,
-            circular: false,
-            isReference: false,
-            isInstance: false,
-            arrayReference: null,
-            objectReference: null
-          }
-        ],
-        length: 2,
-        keys: ['className', 'style'],
-        references: [],
-        isArray: false,
-        complete: true
-      }
+  test('ensure domItem with child items can be mapped, the children with more keys as their own shape', () => {
+    const map = describeObjectMap(domItem)
+    const itemKeys = ['attributes', 'axis', 'children', 'element', 'eventListeners', 'parentItem', 'tagName']
+    expect(map.map(({ isArray, keys }) => isArray ? 'array' : [...keys].sort())).toEqual([
+      'array',
+      itemKeys,
+      ['className', 'style'],
+      'array',
+      [...itemKeys, 'hasShip', 'isHit', 'point'].sort(),
+      ['style']
     ])
+    const references = map.map(({ details }) => details
+      .filter(({ isReference }) => isReference)
+      .map(({ key, arrayReference, objectReferences }) => [key, arrayReference ?? objectReferences]))
+    expect(references).toEqual([[[0, [1]]], [['attributes', [2]], ['children', 3]], [], [[0, [4]]], [['attributes', [5]]], []])
+    expect(map.every(({ complete, details }) => complete && details.every(detail => !detail.optional && !detail.circular))).toBe(true)
   })
 
   test('object with nested instance will not declare as reference', () => {
@@ -580,7 +383,7 @@ describe('describeObjectMap', () => {
           isReference: false,
           isInstance: false,
           arrayReference: null,
-          objectReference: null
+          objectReferences: []
         },
         {
           index: 1,
@@ -593,7 +396,7 @@ describe('describeObjectMap', () => {
           isReference: false,
           isInstance: true,
           arrayReference: null,
-          objectReference: null
+          objectReferences: []
         }
       ],
       length: 2,
@@ -621,7 +424,7 @@ describe('describeObjectMap', () => {
             isReference: false,
             isInstance: false,
             arrayReference: null,
-            objectReference: null
+            objectReferences: []
           },
           {
             index: 1,
@@ -630,11 +433,11 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: true,
             optional: false,
-            circular: false,
+            circular: true,
             isReference: true,
             isInstance: false,
             arrayReference: null,
-            objectReference: 0
+            objectReferences: [0]
           },
           {
             index: 2,
@@ -647,7 +450,7 @@ describe('describeObjectMap', () => {
             isReference: true,
             isInstance: false,
             arrayReference: 1,
-            objectReference: null
+            objectReferences: []
           }
         ],
         length: 3,
@@ -670,10 +473,10 @@ describe('describeObjectMap', () => {
             isReference: true,
             isInstance: false,
             arrayReference: null,
-            objectReference: 0
+            objectReferences: [0]
           }
         ],
-        length: 2,
+        length: 1, // of the array nearest the start: this node's own children
         keys: [0],
         references: [0],
         isArray: true,
@@ -698,7 +501,7 @@ describe('describeObjectMap', () => {
             isReference: false,
             isInstance: false,
             arrayReference: null,
-            objectReference: null
+            objectReferences: []
           },
           {
             index: 1,
@@ -711,7 +514,7 @@ describe('describeObjectMap', () => {
             isReference: true,
             isInstance: false,
             arrayReference: null,
-            objectReference: 0
+            objectReferences: [0]
           },
           {
             index: 2,
@@ -724,7 +527,7 @@ describe('describeObjectMap', () => {
             isReference: true,
             isInstance: false,
             arrayReference: null,
-            objectReference: 0
+            objectReferences: [0]
           },
           {
             index: 3,
@@ -737,7 +540,7 @@ describe('describeObjectMap', () => {
             isReference: true,
             isInstance: false,
             arrayReference: null,
-            objectReference: 0
+            objectReferences: [0]
           },
           {
             index: 4,
@@ -750,7 +553,7 @@ describe('describeObjectMap', () => {
             isReference: true,
             isInstance: false,
             arrayReference: 1,
-            objectReference: null
+            objectReferences: []
           }
         ],
         length: 5,
@@ -773,7 +576,7 @@ describe('describeObjectMap', () => {
             isReference: true,
             isInstance: false,
             arrayReference: null,
-            objectReference: 0
+            objectReferences: [0]
           }
         ],
         length: 2,
@@ -801,7 +604,7 @@ describe('describeObjectMap', () => {
             isReference: false,
             isInstance: false,
             arrayReference: null,
-            objectReference: null
+            objectReferences: []
           },
           {
             index: 1,
@@ -810,11 +613,11 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: true,
             optional: false,
-            circular: false,
+            circular: true,
             isReference: true,
             isInstance: false,
             arrayReference: null,
-            objectReference: 0
+            objectReferences: [0]
           },
           {
             index: 2,
@@ -827,7 +630,7 @@ describe('describeObjectMap', () => {
             isReference: true,
             isInstance: false,
             arrayReference: 1,
-            objectReference: null
+            objectReferences: []
           },
           {
             index: 3,
@@ -840,7 +643,7 @@ describe('describeObjectMap', () => {
             isReference: true,
             isInstance: false,
             arrayReference: null,
-            objectReference: 0
+            objectReferences: [0]
           },
           {
             index: 4,
@@ -849,11 +652,11 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: false,
             optional: true,
-            circular: true,
+            circular: false,
             isReference: true,
             isInstance: false,
             arrayReference: null,
-            objectReference: 0
+            objectReferences: [0]
           }
         ],
         length: 5,
@@ -876,7 +679,7 @@ describe('describeObjectMap', () => {
             isReference: true,
             isInstance: false,
             arrayReference: null,
-            objectReference: 0
+            objectReferences: [0]
           }
         ],
         length: 2,
@@ -919,7 +722,7 @@ describe('describeObjectMap; with depthLimit', () => {
   })
 
   test('with depth limit one will only include main descriptor and one nested object', () => {
-    expect(describeObjectMap(deepReferenceObject, { depthLimit: 1 }).length).toBe(3)
+    expect(describeObjectMap(deepReferenceObject, { depthLimit: 1 }).length).toBe(2)
   })
 
   test('with depth limit two will not include the array on depth of four', () => {
@@ -939,17 +742,17 @@ describe('describeObjectMap; arrays of objects (DNP-4)', () => {
 
   test('an array of objects is not mistaken for another array of differently-shaped objects', () => {
     const result = describeObjectMap(pullRequests)
-    const pullRequest = result[result[0].details[0].objectReference]
+    const pullRequest = result[result[0].details[0].objectReferences[0]]
     const labels = pullRequest.details.find(detail => detail.key === 'labels')
     expect(labels.arrayReference).not.toBe(0)
     const labelsArray = result[labels.arrayReference]
     expect(labelsArray.isArray).toBe(true)
-    expect(result[labelsArray.details[0].objectReference].keys).toEqual(['id', 'name'])
+    expect(result[labelsArray.details[0].objectReferences[0]].keys).toEqual(['id', 'name'])
   })
 
   test('the outer objects keep only their own keys, all required', () => {
     const result = describeObjectMap(pullRequests)
-    const pullRequest = result[result[0].details[0].objectReference]
+    const pullRequest = result[result[0].details[0].objectReferences[0]]
     expect(pullRequest.keys).toEqual(['id', 'labels'])
     expect(pullRequest.details.every(detail => !detail.optional)).toBe(true)
     expect(result.length).toBe(4)
@@ -959,5 +762,77 @@ describe('describeObjectMap; arrays of objects (DNP-4)', () => {
     const result = describeObjectMap({ owners: [{ id: 1, login: 'a' }], members: [{ id: 2, login: 'b' }] })
     expect(result[0].details[0].arrayReference).toBe(result[0].details[1].arrayReference)
     expect(result.length).toBe(3)
+  })
+})
+
+describe('describeObjectMap; fields with several shapes (DNP-5)', () => {
+  /** A field's shapes as lists of keys, optional ones marked: [['type', 'commits?']]. */
+  const shapesOf = (map, detail) => detail.objectReferences.map(index => map[index].details.map(({ key, optional }) => `${key}${optional ? '?' : ''}`))
+  const detailOf = (map, key, index = 0) => map[index].details.find(detail => detail.key === key)
+  /** The shapes of the items of a top-level list. */
+  const itemShapes = (map, key) => shapesOf(map, map[detailOf(map, key).arrayReference].details[0])
+
+  test('items that each have a key the other lacks are two shapes', () => {
+    const map = describeObjectMap({ events: [{ type: 'push', commits: 3 }, { type: 'comment', body: 'hi' }] })
+    expect(itemShapes(map, 'events')).toEqual([['type', 'commits'], ['type', 'body']])
+  })
+
+  test('an item whose keys are all in another is the same shape, with the rest optional, in any order', () => {
+    const some = { id: 1 }
+    const all = { id: 2, title: 'x' }
+    expect(itemShapes(describeObjectMap({ items: [all, some] }), 'items')).toEqual([['id', 'title?']])
+    expect(itemShapes(describeObjectMap({ items: [some, all] }), 'items')).toEqual([['id', 'title?']])
+  })
+
+  test('different fields share a shape only when the keys and types are the same', () => {
+    const map = describeObjectMap({
+      label: { id: 1 },
+      pr: { id: 2, title: 'x', state: 'open' },
+      issue: { state: 'open', id: 3, title: 'y' },
+      draft: { id: 'a', title: 'x', state: 'open' }
+    })
+    expect(shapesOf(map, detailOf(map, 'label'))).toEqual([['id']])
+    expect(shapesOf(map, detailOf(map, 'pr'))).toEqual([['id', 'title', 'state']])
+    expect(detailOf(map, 'issue').objectReferences).toEqual(detailOf(map, 'pr').objectReferences)
+    expect(detailOf(map, 'draft').objectReferences).not.toEqual(detailOf(map, 'pr').objectReferences)
+  })
+
+  test('null fits any type, so a field that is null in one place does not split a shape', () => {
+    const map = describeObjectMap({ user: { id: 1, email: null }, owner: { id: 2, email: 'a@b.c' } })
+    expect(map.length).toBe(2)
+    expect(detailOf(map, 'email', 1)).toMatchObject({ type: ['object', 'string'], nullable: true, optional: false })
+  })
+
+  test('a field does not pick up optional keys from another field that sometimes has the same shape', () => {
+    const map = describeObjectMap([{ label: { id: 1 }, base: { id: 2 } }, { label: { id: 3, name: 'bug' }, base: { id: 4 } }])
+    expect(shapesOf(map, detailOf(map, 'label', 1))).toEqual([['id', 'name?']])
+    expect(shapesOf(map, detailOf(map, 'base', 1))).toEqual([['id']])
+  })
+
+  test('one key can have several shapes across the objects of a list', () => {
+    const map = describeObjectMap([{ data: { a: 1 } }, { data: { b: 1 } }, { data: [1] }, { data: 'text' }])
+    const data = detailOf(map, 'data', 1)
+    expect(shapesOf(map, data)).toEqual([['a'], ['b']])
+    expect(map[data.arrayReference].isArray).toBe(true)
+    expect(data.type).toEqual(['object', 'string'])
+  })
+
+  test('an array mixing objects and arrays points to both', () => {
+    const map = describeObjectMap([{ id: 1 }, [1, 2]])
+    expect(shapesOf(map, map[0].details[0])).toEqual([['id']])
+    expect(map[map[0].details[0].arrayReference].details[0].type).toEqual(['number'])
+  })
+
+  test('keepValues keeps the values of every object of a shape, each once', () => {
+    const map = describeObjectMap([{ id: 1, tag: 'a' }, { id: 2, tag: 'a' }, { id: 3 }], { keepValues: true })
+    expect(map[1].details.map(({ key, value }) => [key, value])).toEqual([['id', [1, 2, 3]], ['tag', ['a']]])
+  })
+
+  test('a long chain of objects can be described', () => {
+    let chain = { name: 'last', next: null }
+    for (let i = 0; i < 3000; ++i) chain = { name: 'link', next: chain }
+    const map = describeObjectMap(chain)
+    expect(map.length).toBe(1)
+    expect(map[0].details[1]).toMatchObject({ objectReferences: [0], nullable: true, circular: false })
   })
 })

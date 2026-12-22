@@ -18,6 +18,7 @@
     "url": "https://github.com/jheagle/shapeprint/issues"
   },
   "scripts": {
+    "bench": "node bench/describeObjectMap.mjs",
     "build": "gulp build",
     "prepublishOnly": "npm run build",
     "dev": "gulp",

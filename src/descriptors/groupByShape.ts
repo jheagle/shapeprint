@@ -7,6 +7,16 @@ type shapeGroup = {
   nested: Map<number | string, Set<number>>,
 }
 
+/** Add each key's items to the same key in another map. In place: a copy per merge is slow for a long list. */
+const addAll = <item>(into: Map<number | string, Set<item>>, from: Map<number | string, Set<item>>): void => from.forEach((items, key) => {
+  const existing: Set<item> | undefined = into.get(key)
+  if (existing) {
+    items.forEach(item => existing.add(item))
+  } else {
+    into.set(key, new Set(items))
+  }
+})
+
 /**
  * Group found values that have the same shape, by two rules:
  * - Values of the same field (an array's items, or one key across objects of the same shape) are probably related, so
@@ -35,8 +45,8 @@ const groupByShape = (found: Array<foundValue>): Array<number> => {
       target.members.push(member)
       groupOf[member] = into
     })
-    source.types.forEach((types, key) => target.types.set(key, new Set([...(target.types.get(key) ?? []), ...types])))
-    source.nested.forEach((nested, key) => target.nested.set(key, new Set([...(target.nested.get(key) ?? []), ...nested])))
+    addAll(target.types, source.types)
+    addAll(target.nested, source.nested)
     groups.delete(from)
   }
   /** The groups a field's values are in now, first found first. */

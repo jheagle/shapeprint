@@ -835,4 +835,14 @@ describe('describeObjectMap; fields with several shapes (DNP-5)', () => {
     expect(map.length).toBe(1)
     expect(map[0].details[1]).toMatchObject({ objectReferences: [0], nullable: true, circular: false })
   })
+
+  test('a list of thousands is described like a short one', () => {
+    const list = length => Array.from({ length }, (_, i) => i % 2
+      ? { type: 'push', commits: i, by: { id: i } }
+      : { type: 'comment', body: null, by: { id: i, name: 'x' } })
+    const [listShape, ...shapes] = describeObjectMap(list(5000))
+    const [shortListShape, ...shortShapes] = describeObjectMap(list(4))
+    expect(shapes).toEqual(shortShapes)
+    expect(listShape).toEqual({ ...shortListShape, length: 5000 })
+  })
 })

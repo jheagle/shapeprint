@@ -1,5 +1,4 @@
-import cloneDescriptorDetail from './cloneDescriptorDetail'
-import { uniqueArray } from 'si-funciona'
+import mergeDetails from './mergeDetails'
 import { descriptorDetail } from './samples/descriptorDetail'
 
 /**
@@ -11,21 +10,7 @@ import { descriptorDetail } from './samples/descriptorDetail'
  * @param  details - One or more further details to merge in.
  * @returns A new detail representing the merge of all of the above.
  */
-const assignDescriptorDetail = (originalDetail: descriptorDetail, ...details: Array<descriptorDetail>): descriptorDetail => details.reduce(
-  (existingDetail, newDetail) => {
-    existingDetail.type = uniqueArray([...existingDetail.type, ...newDetail.type])
-    existingDetail.value = uniqueArray([...existingDetail.value, ...newDetail.value])
-    existingDetail.nullable = existingDetail.nullable || newDetail.nullable
-    existingDetail.optional = existingDetail.optional || newDetail.optional
-    existingDetail.circular = existingDetail.circular || newDetail.circular
-    existingDetail.isReference = existingDetail.isReference || newDetail.isReference
-    existingDetail.isInstance = existingDetail.isInstance || newDetail.isInstance
-    existingDetail.arrayReference = [existingDetail.arrayReference, newDetail.arrayReference].find(ref => typeof ref === 'number')
-    existingDetail.objectReferences = uniqueArray([...existingDetail.objectReferences, ...newDetail.objectReferences])
-    existingDetail.arrayReference = (typeof existingDetail.arrayReference === 'undefined')
-      ? null
-      : existingDetail.arrayReference
-    return existingDetail
-  }, cloneDescriptorDetail(originalDetail))
+const assignDescriptorDetail = (originalDetail: descriptorDetail, ...details: Array<descriptorDetail>): descriptorDetail =>
+  mergeDetails([originalDetail, ...details])
 
 export default assignDescriptorDetail

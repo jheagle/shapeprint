@@ -1,15 +1,39 @@
+import assignDescriptor from './assignDescriptor'
+import describeObject from './describeObject'
+import { emptyObject, isCloneable } from 'si-funciona'
 import { descriptor } from './samples/descriptor'
 import { descriptorDetail } from './samples/descriptorDetail'
+import { descriptorMap } from './samples/descriptorMap'
+
+type itemShapes = { object: descriptor | null, array: descriptor | null }
 
 /**
- * Check if two descriptors are the same or similar, in that the smaller one's keys are all present in the larger
- * one and their types line up - used to detect when a newly-described value actually matches a descriptor already
- * in the map, so it can be pointed at instead of creating a duplicate.
+ * Find the shapes of an array's items: the descriptor its objects point to and the one its nested arrays point to.
+ * Uses the map's descriptor when the item detail already references one, or else describes the item values the
+ * detail still holds. A shape is null when it can't be known (no reference and the values were cleared).
+ * @param arrayDescriptor - The array's descriptor (its items share the one detail, key 0).
+ * @param map - The descriptors described so far, if any.
+ */
+const findItemShapes = (arrayDescriptor: descriptor, map: descriptorMap): itemShapes => {
+  const itemDetail: descriptorDetail = arrayDescriptor.details[0]
+  const describeValues = (values: Array<any>): descriptor | null => values.length
+    ? assignDescriptor(describeObject(values[0]), ...values.slice(1).map(value => describeObject(value)))
+    : null
+  const nested: Array<any> = itemDetail.value.filter((value: any): boolean => isCloneable(value) && !emptyObject(value))
+  return {
+    object: map[itemDetail.objectReference] ?? describeValues(nested.filter(value => !Array.isArray(value))),
+    array: map[itemDetail.arrayReference] ?? describeValues(nested.filter(value => Array.isArray(value)))
+  }
+}
+
+/**
+ * Compare two descriptors, remembering the pairs already being compared, so a shape that contains itself ends.
  * @param descriptor1 - The first descriptor to compare.
  * @param descriptor2 - The second descriptor to compare.
- * @returns True if the descriptors describe a compatible shape.
+ * @param map - The descriptors described so far.
+ * @param seen - The pairs of descriptors compared further up.
  */
-const compareDescriptor = (descriptor1: descriptor, descriptor2: descriptor): boolean => {
+const compareShapes = (descriptor1: descriptor, descriptor2: descriptor, map: descriptorMap, seen: Array<[descriptor, descriptor]>): boolean => {
   if (descriptor1.isArray !== descriptor2.isArray) {
     return false
   }
@@ -18,9 +42,35 @@ const compareDescriptor = (descriptor1: descriptor, descriptor2: descriptor): bo
   }
   const smallerDescriptor: descriptor = descriptor1.length <= descriptor2.length ? descriptor1 : descriptor2
   const largerDescriptor: descriptor = descriptor2.length >= descriptor1.length ? descriptor2 : descriptor1
-  return smallerDescriptor.keys.every((key: number | string): boolean => largerDescriptor.keys.includes(key))
+  const keysMatch: boolean = smallerDescriptor.keys.every((key: number | string): boolean => largerDescriptor.keys.includes(key))
     ? smallerDescriptor.details.every((detail: descriptorDetail): boolean => detail.type.some((type: string): boolean => largerDescriptor.details.find((foundDetail: descriptorDetail): boolean => foundDetail.key === detail.key).type.includes(type)))
     : false
+  if (!keysMatch || !descriptor1.isArray) {
+    return keysMatch
+  }
+  if (seen.some(([seen1, seen2]) => (seen1 === descriptor1 && seen2 === descriptor2) || (seen1 === descriptor2 && seen2 === descriptor1))) {
+    return true
+  }
+  // Every array of objects has the same keys ([0]) and type ('object'), so arrays also compare the shapes of their items
+  const items1: itemShapes = findItemShapes(descriptor1, map)
+  const items2: itemShapes = findItemShapes(descriptor2, map)
+  const nextSeen: Array<[descriptor, descriptor]> = [...seen, [descriptor1, descriptor2]]
+  return (['object', 'array'] as const).every((kind): boolean => !items1[kind] || !items2[kind] ||
+    compareShapes(items1[kind], items2[kind], map, nextSeen))
 }
+
+/**
+ * Check if two descriptors are the same or similar, in that the smaller one's keys are all present in the larger
+ * one and their types line up - used to detect when a newly-described value actually matches a descriptor already
+ * in the map, so it can be pointed at instead of creating a duplicate. Arrays also compare the shapes of their
+ * items, so two arrays of differently-shaped objects are not the same.
+ * @param descriptor1 - The first descriptor to compare.
+ * @param descriptor2 - The second descriptor to compare.
+ * @param map - The descriptors described so far, where an array's items' shapes are found once they are
+ * referenced. Without it, only the item values a descriptor still holds are compared.
+ * @returns True if the descriptors describe a compatible shape.
+ */
+const compareDescriptor = (descriptor1: descriptor, descriptor2: descriptor, map: descriptorMap = []): boolean =>
+  compareShapes(descriptor1, descriptor2, map, [])
 
 export default compareDescriptor

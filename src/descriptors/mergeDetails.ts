@@ -17,6 +17,7 @@ const mergeDetails = (details: Array<descriptorDetail>): descriptorDetail => Obj
   isInstance: details.some(detail => detail.isInstance),
   arrayReference: details.map(detail => detail.arrayReference).find(reference => typeof reference === 'number') ?? null,
   objectReferences: [...new Set(details.flatMap(detail => detail.objectReferences))],
+  empty: [...new Set(details.flatMap(detail => detail.empty))],
   // Found from the data itself, so they can't be merged: describe the data together instead
   ...(details.length > 1 ? { discriminator: null, summary: null } : {})
 })

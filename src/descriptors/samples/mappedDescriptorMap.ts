@@ -22,6 +22,7 @@ const mappedDescriptorMap: descriptorMap = [
         isInstance: false,
         arrayReference: null,
         objectReferences: [],
+        empty: [],
         discriminator: null,
         summary: {
           format: null,
@@ -44,6 +45,7 @@ const mappedDescriptorMap: descriptorMap = [
         isInstance: false,
         arrayReference: 1,
         objectReferences: [],
+        empty: [],
         discriminator: null,
         summary: null
       },
@@ -60,6 +62,7 @@ const mappedDescriptorMap: descriptorMap = [
         isInstance: false,
         arrayReference: null,
         objectReferences: [],
+        empty: [],
         discriminator: null,
         summary: {
           format: null,
@@ -82,6 +85,7 @@ const mappedDescriptorMap: descriptorMap = [
         isInstance: false,
         arrayReference: null,
         objectReferences: [],
+        empty: [],
         discriminator: null,
         summary: {
           format: null,
@@ -104,6 +108,7 @@ const mappedDescriptorMap: descriptorMap = [
         isInstance: false,
         arrayReference: 3,
         objectReferences: [],
+        empty: [],
         discriminator: null,
         summary: null
       },
@@ -120,6 +125,7 @@ const mappedDescriptorMap: descriptorMap = [
         isInstance: false,
         arrayReference: null,
         objectReferences: [],
+        empty: ['array'],
         discriminator: null,
         summary: null
       },
@@ -136,6 +142,7 @@ const mappedDescriptorMap: descriptorMap = [
         isInstance: false,
         arrayReference: null,
         objectReferences: [],
+        empty: [],
         discriminator: null,
         summary: null
       },
@@ -152,6 +159,7 @@ const mappedDescriptorMap: descriptorMap = [
         isInstance: false,
         arrayReference: null,
         objectReferences: [],
+        empty: [],
         discriminator: null,
         summary: null
       }
@@ -191,6 +199,7 @@ const mappedDescriptorMap: descriptorMap = [
         isInstance: false,
         arrayReference: null,
         objectReferences: [2],
+        empty: [],
         discriminator: null,
         summary: null
       }
@@ -218,6 +227,7 @@ const mappedDescriptorMap: descriptorMap = [
         isInstance: false,
         arrayReference: null,
         objectReferences: [],
+        empty: [],
         discriminator: null,
         summary: {
           format: null,
@@ -240,6 +250,7 @@ const mappedDescriptorMap: descriptorMap = [
         isInstance: false,
         arrayReference: null,
         objectReferences: [],
+        empty: [],
         discriminator: null,
         summary: null
       },
@@ -256,6 +267,7 @@ const mappedDescriptorMap: descriptorMap = [
         isInstance: false,
         arrayReference: 3,
         objectReferences: [],
+        empty: [],
         discriminator: null,
         summary: null
       },
@@ -272,6 +284,7 @@ const mappedDescriptorMap: descriptorMap = [
         isInstance: false,
         arrayReference: 3,
         objectReferences: [],
+        empty: [],
         discriminator: null,
         summary: null
       },
@@ -288,6 +301,7 @@ const mappedDescriptorMap: descriptorMap = [
         isInstance: false,
         arrayReference: null,
         objectReferences: [],
+        empty: [],
         discriminator: null,
         summary: null
       },
@@ -304,6 +318,7 @@ const mappedDescriptorMap: descriptorMap = [
         isInstance: false,
         arrayReference: null,
         objectReferences: [],
+        empty: [],
         discriminator: null,
         summary: null
       },
@@ -320,6 +335,7 @@ const mappedDescriptorMap: descriptorMap = [
         isInstance: false,
         arrayReference: null,
         objectReferences: [],
+        empty: [],
         discriminator: null,
         summary: {
           format: null,
@@ -342,6 +358,7 @@ const mappedDescriptorMap: descriptorMap = [
         isInstance: false,
         arrayReference: null,
         objectReferences: [],
+        empty: [],
         discriminator: null,
         summary: null
       },
@@ -358,6 +375,7 @@ const mappedDescriptorMap: descriptorMap = [
         isInstance: false,
         arrayReference: null,
         objectReferences: [],
+        empty: [],
         discriminator: null,
         summary: null
       },
@@ -374,6 +392,7 @@ const mappedDescriptorMap: descriptorMap = [
         isInstance: false,
         arrayReference: null,
         objectReferences: [],
+        empty: [],
         discriminator: null,
         summary: null
       },
@@ -390,6 +409,7 @@ const mappedDescriptorMap: descriptorMap = [
         isInstance: false,
         arrayReference: null,
         objectReferences: [],
+        empty: [],
         discriminator: null,
         summary: null
       },
@@ -406,11 +426,29 @@ const mappedDescriptorMap: descriptorMap = [
         isInstance: false,
         arrayReference: null,
         objectReferences: [],
+        empty: ['array'],
         discriminator: null,
         summary: null
       },
       {
         index: 12,
+        key: 'empty',
+        type: ['object'],
+        value: [],
+        nullable: false,
+        optional: false,
+        count: 1,
+        circular: false,
+        isReference: false,
+        isInstance: false,
+        arrayReference: null,
+        objectReferences: [],
+        empty: ['array'],
+        discriminator: null,
+        summary: null
+      },
+      {
+        index: 13,
         key: 'discriminator',
         type: ['object'],
         value: [],
@@ -422,11 +460,12 @@ const mappedDescriptorMap: descriptorMap = [
         isInstance: false,
         arrayReference: null,
         objectReferences: [],
+        empty: [],
         discriminator: null,
         summary: null
       },
       {
-        index: 13,
+        index: 14,
         key: 'summary',
         type: ['object'],
         value: [],
@@ -438,11 +477,12 @@ const mappedDescriptorMap: descriptorMap = [
         isInstance: false,
         arrayReference: null,
         objectReferences: [],
+        empty: [],
         discriminator: null,
         summary: null
       }
     ],
-    length: 14,
+    length: 15,
     count: 1,
     keys: [
       'index',
@@ -457,6 +497,7 @@ const mappedDescriptorMap: descriptorMap = [
       'isInstance',
       'arrayReference',
       'objectReferences',
+      'empty',
       'discriminator',
       'summary'
     ],
@@ -483,6 +524,7 @@ const mappedDescriptorMap: descriptorMap = [
         isInstance: false,
         arrayReference: null,
         objectReferences: [],
+        empty: [],
         discriminator: null,
         summary: null
       }

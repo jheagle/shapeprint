@@ -50,6 +50,7 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [],
+            empty: [],
             discriminator: null,
             summary: null
           },
@@ -66,6 +67,7 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [0],
+            empty: [],
             discriminator: null,
             summary: null
           }
@@ -98,6 +100,7 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [],
+            empty: [],
             discriminator: null,
             summary: null
           },
@@ -114,6 +117,7 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [0],
+            empty: [],
             discriminator: null,
             summary: null
           },
@@ -130,6 +134,7 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [0],
+            empty: [],
             discriminator: null,
             summary: null
           }
@@ -162,6 +167,7 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [],
+            empty: [],
             discriminator: null,
             summary: null
           },
@@ -178,6 +184,7 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [0],
+            empty: [],
             discriminator: null,
             summary: null
           },
@@ -194,6 +201,7 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: 1,
             objectReferences: [],
+            empty: ['array'],
             discriminator: null,
             summary: null
           }
@@ -221,6 +229,7 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [0],
+            empty: [],
             discriminator: null,
             summary: null
           }
@@ -253,6 +262,7 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [],
+            empty: [],
             discriminator: null,
             summary: null
           },
@@ -269,6 +279,7 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [1],
+            empty: [],
             discriminator: null,
             summary: null
           },
@@ -285,6 +296,7 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [],
+            empty: [],
             discriminator: null,
             summary: null
           },
@@ -301,6 +313,7 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [],
+            empty: ['object'],
             discriminator: null,
             summary: null
           },
@@ -317,6 +330,7 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [],
+            empty: ['object'],
             discriminator: null,
             summary: null
           },
@@ -333,6 +347,7 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [],
+            empty: ['array'],
             discriminator: null,
             summary: null
           },
@@ -349,6 +364,7 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [],
+            empty: [],
             discriminator: null,
             summary: null
           }
@@ -384,6 +400,7 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [],
+            empty: ['object'],
             discriminator: null,
             summary: null
           },
@@ -400,6 +417,7 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [],
+            empty: [],
             discriminator: null,
             summary: null
           }
@@ -450,6 +468,7 @@ describe('describeObjectMap', () => {
           isInstance: false,
           arrayReference: null,
           objectReferences: [],
+          empty: [],
           discriminator: null,
           summary: null
         },
@@ -466,6 +485,7 @@ describe('describeObjectMap', () => {
           isInstance: true,
           arrayReference: null,
           objectReferences: [],
+          empty: [],
           discriminator: null,
           summary: null
         }
@@ -498,6 +518,7 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [],
+            empty: [],
             discriminator: null,
             summary: null
           },
@@ -514,6 +535,7 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [0],
+            empty: [],
             discriminator: null,
             summary: null
           },
@@ -530,6 +552,7 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: 1,
             objectReferences: [],
+            empty: ['array'],
             discriminator: null,
             summary: null
           }
@@ -557,6 +580,7 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [0],
+            empty: [],
             discriminator: null,
             summary: null
           }
@@ -589,6 +613,7 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [],
+            empty: [],
             discriminator: null,
             summary: null
           },
@@ -605,6 +630,7 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [0],
+            empty: [],
             discriminator: null,
             summary: null
           },
@@ -621,6 +647,7 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [0],
+            empty: [],
             discriminator: null,
             summary: null
           },
@@ -637,6 +664,7 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [0],
+            empty: [],
             discriminator: null,
             summary: null
           },
@@ -653,6 +681,7 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: 1,
             objectReferences: [],
+            empty: ['array'],
             discriminator: null,
             summary: null
           }
@@ -680,6 +709,7 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [0],
+            empty: [],
             discriminator: null,
             summary: null
           }
@@ -712,6 +742,7 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [],
+            empty: [],
             discriminator: null,
             summary: null
           },
@@ -728,6 +759,7 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [0],
+            empty: [],
             discriminator: null,
             summary: null
           },
@@ -744,6 +776,7 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: 1,
             objectReferences: [],
+            empty: ['array'],
             discriminator: null,
             summary: null
           },
@@ -760,6 +793,7 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [0],
+            empty: [],
             discriminator: null,
             summary: null
           },
@@ -776,6 +810,7 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [0],
+            empty: [],
             discriminator: null,
             summary: null
           }
@@ -803,6 +838,7 @@ describe('describeObjectMap', () => {
             isInstance: false,
             arrayReference: null,
             objectReferences: [0],
+            empty: [],
             discriminator: null,
             summary: null
           }
@@ -1061,5 +1097,24 @@ describe('describeObjectMap; value summaries (DNP-7)', () => {
     cloneDescriptor(list).details[0].summary.values.push('x')
     expect(list.details[0].summary.values).toEqual(['a'])
     expect(assignDescriptor(list, list).details[0].summary).toBe(null)
+  })
+})
+
+describe('describeObjectMap; empty values', () => {
+  const emptyOf = (value, key) => describeObjectMap(value).flatMap(({ details }) => details).filter(detail => detail.key === key).map(({ empty }) => empty)
+
+  test('a detail tells an empty array from an empty object, and lists each once', () => {
+    expect(emptyOf({ tags: [] }, 'tags')).toEqual([['array']])
+    expect(emptyOf({ meta: {} }, 'meta')).toEqual([['object']])
+    expect(emptyOf([{ a: {} }, { a: [] }, { a: {} }], 'a')).toEqual([['object', 'array']])
+  })
+
+  test('it is still listed when the key also has values with a shape', () => {
+    const map = describeObjectMap([{ a: {} }, { a: { b: 1 } }])
+    expect(map[1].details[0]).toMatchObject({ key: 'a', empty: ['object'], objectReferences: [2] })
+  })
+
+  test('there is none for null, an instance or a filled value', () => {
+    expect(emptyOf([{ a: null }, { a: new Date() }, { a: [1] }, { a: 'x' }], 'a')).toEqual([[]])
   })
 })

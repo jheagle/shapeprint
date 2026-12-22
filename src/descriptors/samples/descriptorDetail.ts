@@ -1,3 +1,4 @@
+import { emptyKind } from '../findEmptyKind'
 import { valueSummary } from './valueSummary'
 
 /** The key that tells a field's shapes apart, and the values it has in each (`reference` is the shape's index). */
@@ -20,6 +21,8 @@ export type descriptorDetail = {
   isInstance: boolean,
   arrayReference: number | null,
   objectReferences: Array<number>,
+  /** Which empty values the key has had, `[]` or `{}`: they have no shape to refer to. */
+  empty: Array<emptyKind>,
   /** Set by describeObjectMap when the field has several shapes and one key tells them apart, such as `type`. */
   discriminator: discriminator | null,
   /** Set by describeObjectMap: the format, range or few values of the key's text and numbers. */
@@ -39,6 +42,7 @@ const descriptorDetailSample: descriptorDetail = {
   isInstance: false,
   arrayReference: null,
   objectReferences: [],
+  empty: [],
   discriminator: null,
   summary: null
 }

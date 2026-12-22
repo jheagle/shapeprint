@@ -17,6 +17,7 @@ describe('describeObjectDetail generates detail for', () => {
         isInstance: false,
         arrayReference: null,
         objectReferences: [],
+        empty: [],
         discriminator: null,
         summary: null
       })
@@ -37,6 +38,7 @@ describe('describeObjectDetail generates detail for', () => {
         isInstance: false,
         arrayReference: null,
         objectReferences: [],
+        empty: [],
         discriminator: null,
         summary: null
       })
@@ -57,6 +59,7 @@ describe('describeObjectDetail generates detail for', () => {
         isInstance: false,
         arrayReference: null,
         objectReferences: [],
+        empty: [],
         discriminator: null,
         summary: null
       })
@@ -77,6 +80,7 @@ describe('describeObjectDetail generates detail for', () => {
         isInstance: false,
         arrayReference: null,
         objectReferences: [],
+        empty: [],
         discriminator: null,
         summary: null
       })
@@ -97,6 +101,7 @@ describe('describeObjectDetail generates detail for', () => {
         isInstance: false,
         arrayReference: null,
         objectReferences: [],
+        empty: [],
         discriminator: null,
         summary: null
       })
@@ -118,6 +123,7 @@ describe('describeObjectDetail generates detail for', () => {
         isInstance: false,
         arrayReference: null,
         objectReferences: [],
+        empty: [],
         discriminator: null,
         summary: null
       })
@@ -138,6 +144,7 @@ describe('describeObjectDetail generates detail for', () => {
         isInstance: false,
         arrayReference: null,
         objectReferences: [],
+        empty: [],
         discriminator: null,
         summary: null
       })
@@ -159,6 +166,7 @@ describe('describeObjectDetail generates detail for', () => {
         isInstance: false,
         arrayReference: null,
         objectReferences: [],
+        empty: [],
         discriminator: null,
         summary: null
       })
@@ -178,6 +186,7 @@ describe('describeObjectDetail generates detail for', () => {
         isInstance: false,
         arrayReference: null,
         objectReferences: [],
+        empty: [],
         discriminator: null,
         summary: null
       })
@@ -199,6 +208,7 @@ describe('describeObjectDetail generates detail for', () => {
         isInstance: true,
         arrayReference: null,
         objectReferences: [],
+        empty: [],
         discriminator: null,
         summary: null
       })
@@ -225,6 +235,7 @@ describe('describeObjectDetail generates detail for', () => {
         isInstance: true,
         arrayReference: null,
         objectReferences: [],
+        empty: [],
         discriminator: null,
         summary: null
       })
@@ -247,6 +258,7 @@ describe('describeObjectDetail generates detail for', () => {
         isInstance: true,
         arrayReference: null,
         objectReferences: [],
+        empty: [],
         discriminator: null,
         summary: null
       })

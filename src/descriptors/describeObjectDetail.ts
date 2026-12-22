@@ -23,7 +23,8 @@ const describeObjectDetail = (value: any, key: number | string = 0, index: numbe
     isReference: isCloneable(value) && !emptyObject(value),
     isInstance: isInstanceObject(value),
     arrayReference: null,
-    objectReferences: []
+    objectReferences: [],
+    discriminator: null
   }
 }
 

@@ -68,7 +68,23 @@ people[1].details[1] // { key: 'name', optional: true, count: 2, ... }
 
 An object that is reached twice counts once. `assignDescriptor` adds the counts up, so a description can keep growing.
 
+## Telling shapes apart
+
+When a field has several shapes and one key tells them apart, such as `type`, the field's detail names it:
+
+```javascript
+const log = describeObjectMap([
+  { type: 'push', commits: 3 }, { type: 'comment', body: 'hi' }, { type: 'push', commits: 1 }
+])
+
+log[0].details[0].discriminator
+// { key: 'type', shapes: [{ reference: 1, values: ['push'] }, { reference: 2, values: ['comment'] }] }
+```
+
+Every object must have the key, no value may be in two shapes, and the values must repeat, so an id isn't mistaken for
+one. It is `null` when no key fits. These values are kept even without `keepValues`.
+
 ## Plans
 
-Next: the field that tells shapes apart. Later: value formats, `toJsonSchema()`, and
+Next: value formats, `toJsonSchema()`, and
 json-fs-query's `INFER SCHEMA`.

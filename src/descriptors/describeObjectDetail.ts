@@ -24,7 +24,8 @@ const describeObjectDetail = (value: any, key: number | string = 0, index: numbe
     isInstance: isInstanceObject(value),
     arrayReference: null,
     objectReferences: [],
-    discriminator: null
+    discriminator: null,
+    summary: null
   }
 }
 

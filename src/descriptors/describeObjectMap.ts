@@ -9,8 +9,9 @@ import groupByShape from './groupByShape'
 import { descriptor } from './samples/descriptor'
 import { descriptorDetail } from './samples/descriptorDetail'
 import { descriptorMap } from './samples/descriptorMap'
+import summarizeValues from './summarizeValues'
 
-type describeObjectMapOptions = { mapLimit?: number, depthLimit?: number, keepValues?: boolean }
+type describeObjectMapOptions = { mapLimit?: number, depthLimit?: number, keepValues?: boolean, maxValues?: number }
 
 /** A value's descriptor with no values in it: merging many is slow when each merge compares every value so far. */
 const describeWithoutValues = (value: describeableObject): descriptor => {
@@ -46,7 +47,7 @@ const valuesAt = ({ value, isArray, types }: foundValue, key: number | string): 
  * A field can have several shapes, listed in its `objectReferences`: a list of `{ type, commits }` and `{ type, body }`
  * objects has two. When one object's keys are all in the other they are one shape instead, with the rest optional.
  * Different fields point to the same shape only when its keys and types are the same. When one key tells a field's shapes
- * apart, its `discriminator` names it.
+ * apart, its `discriminator` names it. A detail's `summary` keeps the format, range or few values of its text and numbers.
  * @param object - The real object or array to describe.
  * @param options
  * @param options.mapLimit - Stop describing further nested references once the map reaches
@@ -55,11 +56,13 @@ const valuesAt = ({ value, isArray, types }: foundValue, key: number | string): 
  * limit, `0` describes only the top level, etc.
  * @param options.keepValues - By default, each detail's actual values are cleared once its
  * descriptor is complete (to save memory) - set true to keep them.
+ * @param options.maxValues - The most different texts a detail's `summary` may list; 0 lists none.
  */
 const describeObjectMap = (object: describeableObject, {
   mapLimit = 1000000000,
   depthLimit = -1,
-  keepValues = false
+  keepValues = false,
+  maxValues = 10
 }: describeObjectMapOptions = {}): descriptorMap => {
   const found: Array<foundValue> = findValues(object, depthLimit)
   const circularKeys: Array<Set<number | string>> = findCircularKeys(found)
@@ -86,7 +89,9 @@ const describeObjectMap = (object: describeableObject, {
       { index }
     )
     descriptorMap[index].details.forEach((detail: descriptorDetail): void => {
-      detail.value = [...new Set(members.get(group).flatMap(position => valuesAt(found[position], detail.key)))]
+      const values: Array<any> = members.get(group).flatMap(position => valuesAt(found[position], detail.key))
+      detail.value = [...new Set(values)]
+      detail.summary = summarizeValues(values, maxValues)
       const nested: Array<number> = members.get(group).flatMap(position => found[position].nested.get(detail.key) ?? [])
       detail.circular = members.get(group).some(position => circularKeys[position].has(detail.key))
       const shapes: Array<shapeObjects> = []

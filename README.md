@@ -144,6 +144,30 @@ toJsonSchema(describeObjectMap([{ id: 1, name: 'Ada' }, { id: 2 }]))
 - `format` is a hint, as the draft has it. A validator told to enforce it may be stricter than `summary.format`, such as
   about a timestamp without seconds.
 
+### What a schema can't hold
+
+A JSON Schema has no place for counts, or for the key that tells shapes apart. `toSchemaNotes` gives those for the same
+description, each under the [JSON pointer](https://www.rfc-editor.org/rfc/rfc6901) of its place in the schema:
+
+```javascript
+toSchemaNotes(describeObjectMap([
+  { type: 'push', commits: 3 }, { type: 'comment', body: 'hi' }, { type: 'push', commits: 1 }
+]))
+// {
+//   '/$defs/shape0': { count: 1 },
+//   '/$defs/shape0/items': {
+//     count: 3,
+//     discriminator: {
+//       key: 'type',
+//       shapes: [{ shape: '/$defs/shape1', values: ['push'] }, { shape: '/$defs/shape2', values: ['comment'] }]
+//     }
+//   },
+//   '/$defs/shape1': { count: 2 },
+//   '/$defs/shape1/properties/type': { count: 2 },
+//   ...
+// }
+```
+
 ## Plans
 
-Next: what a JSON Schema can't hold (counts and discriminators), beside it, and json-fs-query's `INFER SCHEMA`.
+Next: json-fs-query's `INFER SCHEMA`.

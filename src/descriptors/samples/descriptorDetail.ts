@@ -1,3 +1,9 @@
+/** The key that tells a field's shapes apart, and the values it has in each (`reference` is the shape's index). */
+export type discriminator = {
+  key: string,
+  shapes: Array<{ reference: number, values: Array<string | number | boolean> }>,
+}
+
 export type descriptorDetail = {
   index: number,
   key: number | string,
@@ -12,6 +18,8 @@ export type descriptorDetail = {
   isInstance: boolean,
   arrayReference: number | null,
   objectReferences: Array<number>,
+  /** Set by describeObjectMap when the field has several shapes and one key tells them apart, such as `type`. */
+  discriminator: discriminator | null,
 }
 
 const descriptorDetailSample: descriptorDetail = {
@@ -26,7 +34,8 @@ const descriptorDetailSample: descriptorDetail = {
   isReference: false,
   isInstance: false,
   arrayReference: null,
-  objectReferences: []
+  objectReferences: [],
+  discriminator: null
 }
 
 export default descriptorDetailSample

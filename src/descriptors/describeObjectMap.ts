@@ -3,6 +3,7 @@ import checkClearValues from './checkClearValues'
 import checkDescriptorComplete from './checkDescriptorComplete'
 import describeObject, { describeableObject } from './describeObject'
 import findCircularKeys from './findCircularKeys'
+import findDiscriminator, { shapeObjects } from './findDiscriminator'
 import findValues, { foundValue } from './findValues'
 import groupByShape from './groupByShape'
 import { descriptor } from './samples/descriptor'
@@ -44,7 +45,8 @@ const valuesAt = ({ value, isArray, types }: foundValue, key: number | string): 
  *
  * A field can have several shapes, listed in its `objectReferences`: a list of `{ type, commits }` and `{ type, body }`
  * objects has two. When one object's keys are all in the other they are one shape instead, with the rest optional.
- * Different fields point to the same shape only when its keys and types are the same.
+ * Different fields point to the same shape only when its keys and types are the same. When one key tells a field's shapes
+ * apart, its `discriminator` names it.
  * @param object - The real object or array to describe.
  * @param options
  * @param options.mapLimit - Stop describing further nested references once the map reaches
@@ -87,7 +89,11 @@ const describeObjectMap = (object: describeableObject, {
       detail.value = [...new Set(members.get(group).flatMap(position => valuesAt(found[position], detail.key)))]
       const nested: Array<number> = members.get(group).flatMap(position => found[position].nested.get(detail.key) ?? [])
       detail.circular = members.get(group).some(position => circularKeys[position].has(detail.key))
-      new Set(nested.map(position => groupOf[position])).forEach((nestedGroup: number): void => {
+      const shapes: Array<shapeObjects> = []
+      const nestedGroups: Set<number> = new Set(nested.map(position => groupOf[position]))
+      const nestedObjects: Map<number, Array<any>> = new Map([...nestedGroups].map((nestedGroup): [number, Array<any>] => [nestedGroup, []]))
+      new Set(nested).forEach(position => nestedObjects.get(groupOf[position]).push(found[position].value))
+      nestedGroups.forEach((nestedGroup: number): void => {
         const reference: number | undefined = describeGroup(nestedGroup)
         if (typeof reference === 'undefined') {
           return
@@ -96,8 +102,12 @@ const describeObjectMap = (object: describeableObject, {
           detail.arrayReference = reference
         } else {
           detail.objectReferences.push(reference)
+          shapes.push({ reference, objects: nestedObjects.get(nestedGroup) })
         }
       })
+      // Shapes left out by mapLimit could share its values, so then there is no telling
+      const objectGroups: Array<number> = [...nestedGroups].filter(nestedGroup => !found[nestedGroup].isArray)
+      detail.discriminator = shapes.length === objectGroups.length ? findDiscriminator(shapes) : null
     })
     descriptorMap[index] = checkClearValues(checkDescriptorComplete(descriptorMap[index]), keepValues)
     return index

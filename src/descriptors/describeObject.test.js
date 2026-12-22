@@ -50,7 +50,8 @@ describe('describeObject', () => {
       isReference: false,
       isInstance: false,
       arrayReference: null,
-      objectReferences: []
+      objectReferences: [],
+      discriminator: null
     })
     expect(descriptor.details[1]).toEqual({
       index: 1,
@@ -64,7 +65,8 @@ describe('describeObject', () => {
       isReference: false,
       isInstance: false,
       arrayReference: null,
-      objectReferences: []
+      objectReferences: [],
+      discriminator: null
     })
     expect(descriptor.details[2]).toEqual({
       index: 2,
@@ -78,7 +80,8 @@ describe('describeObject', () => {
       isReference: false,
       isInstance: false,
       arrayReference: null,
-      objectReferences: []
+      objectReferences: [],
+      discriminator: null
     })
     expect(descriptor.details[3]).toEqual({
       index: 3,
@@ -92,7 +95,8 @@ describe('describeObject', () => {
       isReference: false,
       isInstance: false,
       arrayReference: null,
-      objectReferences: []
+      objectReferences: [],
+      discriminator: null
     })
     expect(descriptor.details[4]).toEqual({
       index: 4,
@@ -106,7 +110,8 @@ describe('describeObject', () => {
       isReference: false,
       isInstance: false,
       arrayReference: null,
-      objectReferences: []
+      objectReferences: [],
+      discriminator: null
     })
     expect(descriptor.length).toBe(5)
     expect(descriptor.references).toStrictEqual([])
@@ -129,7 +134,8 @@ describe('describeObject', () => {
       isReference: false,
       isInstance: false,
       arrayReference: null,
-      objectReferences: []
+      objectReferences: [],
+      discriminator: null
     })
     expect(descriptor.length).toBe(5)
     expect(descriptor.references).toStrictEqual([])

@@ -50,7 +50,7 @@ const describeObjectMap = (object: describeableObject, {
       const vals = descriptor.isArray ? currentDetail.value : [currentDetail.value[currentDetail.value.length - 1]]
       vals.forEach((val: any): descriptorMap => {
         const tempDescriptor = describeObject(val)
-        const existingDescriptorIndex = descriptorMap.findIndex(existingDescriptor => compareDescriptor(tempDescriptor, existingDescriptor))
+        const existingDescriptorIndex = descriptorMap.findIndex(existingDescriptor => compareDescriptor(tempDescriptor, existingDescriptor, descriptorMap))
         if (existingDescriptorIndex >= 0) {
           index = existingDescriptorIndex
           if (tempDescriptor.length && sameDescriptor(tempDescriptor, descriptorMap[existingDescriptorIndex])) {

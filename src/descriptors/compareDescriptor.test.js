@@ -75,3 +75,48 @@ describe('compareDescriptor; array-descriptors', () => {
     )).toBe(false)
   })
 })
+
+describe('compareDescriptor; arrays of objects (DNP-4)', () => {
+  test('will return false for arrays of differently-shaped objects', () => {
+    expect(compareDescriptor(
+      describeObject([{ id: 1, labels: [{ id: 9 }] }]),
+      describeObject([{ id: 9, name: 'bug' }])
+    )).toBe(false)
+  })
+
+  test('will return true for arrays of the same shape of object', () => {
+    expect(compareDescriptor(
+      describeObject([{ id: 1, login: 'a' }]),
+      describeObject([{ id: 2, login: 'b' }, { id: 3, login: 'c' }])
+    )).toBe(true)
+  })
+
+  test('will compare arrays of arrays by their innermost items', () => {
+    expect(compareDescriptor(
+      describeObject([[{ id: 1 }]]),
+      describeObject([[{ name: 'a' }]])
+    )).toBe(false)
+  })
+
+  test('will use the map for an item shape that is already described', () => {
+    const map = [describeObject({ id: 1, login: 'a' })]
+    const described = describeObject([{ id: 1, login: 'a' }])
+    described.details[0].value = []
+    described.details[0].objectReference = 0
+    expect(compareDescriptor(described, describeObject([{ id: 2, login: 'b' }]), map)).toBe(true)
+    expect(compareDescriptor(described, describeObject([{ name: 'c' }]), map)).toBe(false)
+  })
+
+  test('will return true when an item shape is unknown, as before', () => {
+    const cleared = describeObject([{ id: 1 }])
+    cleared.details[0].value = []
+    expect(compareDescriptor(cleared, describeObject([{ name: 'a' }]))).toBe(true)
+  })
+
+  test('will end for an array that contains itself', () => {
+    const map = [describeObject([[1]])]
+    map[0].details[0].value = []
+    map[0].details[0].arrayReference = 0
+    expect(compareDescriptor(map[0], map[0], map)).toBe(true)
+  })
+})

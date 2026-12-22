@@ -932,3 +932,32 @@ describe('describeObjectMap; with depthLimit', () => {
     expect(result).toEqual(describeObjectMap(deepReferenceObject))
   })
 })
+
+describe('describeObjectMap; arrays of objects (DNP-4)', () => {
+  // GitHub's pull requests have labels: { id, name, ... }; the labels array was mistaken for the pull requests array
+  const pullRequests = [{ id: 1, labels: [] }, { id: 2, labels: [{ id: 9, name: 'bug' }] }]
+
+  test('an array of objects is not mistaken for another array of differently-shaped objects', () => {
+    const result = describeObjectMap(pullRequests)
+    const pullRequest = result[result[0].details[0].objectReference]
+    const labels = pullRequest.details.find(detail => detail.key === 'labels')
+    expect(labels.arrayReference).not.toBe(0)
+    const labelsArray = result[labels.arrayReference]
+    expect(labelsArray.isArray).toBe(true)
+    expect(result[labelsArray.details[0].objectReference].keys).toEqual(['id', 'name'])
+  })
+
+  test('the outer objects keep only their own keys, all required', () => {
+    const result = describeObjectMap(pullRequests)
+    const pullRequest = result[result[0].details[0].objectReference]
+    expect(pullRequest.keys).toEqual(['id', 'labels'])
+    expect(pullRequest.details.every(detail => !detail.optional)).toBe(true)
+    expect(result.length).toBe(4)
+  })
+
+  test('arrays of the same shape of object still share one descriptor', () => {
+    const result = describeObjectMap({ owners: [{ id: 1, login: 'a' }], members: [{ id: 2, login: 'b' }] })
+    expect(result[0].details[0].arrayReference).toBe(result[0].details[1].arrayReference)
+    expect(result.length).toBe(3)
+  })
+})

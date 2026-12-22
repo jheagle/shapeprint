@@ -39,6 +39,7 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: false,
             optional: false,
+            count: 1,
             circular: false,
             isReference: false,
             isInstance: false,
@@ -52,6 +53,7 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: false,
             optional: false,
+            count: 1,
             circular: true,
             isReference: true,
             isInstance: false,
@@ -60,6 +62,7 @@ describe('describeObjectMap', () => {
           }
         ],
         length: 2,
+        count: 1,
         keys: ['name', 'self'],
         references: [1],
         isArray: false,
@@ -80,6 +83,7 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: false,
             optional: false,
+            count: 3,
             circular: false,
             isReference: false,
             isInstance: false,
@@ -93,6 +97,7 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: true,
             optional: false,
+            count: 3,
             circular: true,
             isReference: true,
             isInstance: false,
@@ -106,6 +111,7 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: true,
             optional: false,
+            count: 3,
             circular: false,
             isReference: true,
             isInstance: false,
@@ -114,6 +120,7 @@ describe('describeObjectMap', () => {
           }
         ],
         length: 3,
+        count: 3,
         keys: ['name', 'prev', 'next'],
         references: [1, 2],
         isArray: false,
@@ -134,6 +141,7 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: false,
             optional: false,
+            count: 4,
             circular: false,
             isReference: false,
             isInstance: false,
@@ -147,6 +155,7 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: true,
             optional: false,
+            count: 4,
             circular: true,
             isReference: true,
             isInstance: false,
@@ -160,6 +169,7 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: false,
             optional: false,
+            count: 4,
             circular: false,
             isReference: true,
             isInstance: false,
@@ -168,6 +178,7 @@ describe('describeObjectMap', () => {
           }
         ],
         length: 3,
+        count: 4,
         keys: ['name', 'parent', 'children'],
         references: [1, 2],
         isArray: false,
@@ -183,6 +194,7 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: false,
             optional: false,
+            count: 3,
             circular: false,
             isReference: true,
             isInstance: false,
@@ -191,6 +203,7 @@ describe('describeObjectMap', () => {
           }
         ],
         length: 2,
+        count: 2,
         keys: [0],
         references: [0],
         isArray: true,
@@ -211,6 +224,7 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: false,
             optional: false,
+            count: 1,
             circular: false,
             isReference: false,
             isInstance: false,
@@ -224,6 +238,7 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: false,
             optional: false,
+            count: 1,
             circular: false,
             isReference: true,
             isInstance: false,
@@ -237,6 +252,7 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: true,
             optional: false,
+            count: 1,
             circular: false,
             isReference: false,
             isInstance: false,
@@ -250,6 +266,7 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: false,
             optional: false,
+            count: 1,
             circular: false,
             isReference: false,
             isInstance: false,
@@ -263,6 +280,7 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: false,
             optional: false,
+            count: 1,
             circular: false,
             isReference: false,
             isInstance: false,
@@ -276,6 +294,7 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: false,
             optional: false,
+            count: 1,
             circular: false,
             isReference: false,
             isInstance: false,
@@ -289,6 +308,7 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: false,
             optional: false,
+            count: 1,
             circular: false,
             isReference: false,
             isInstance: false,
@@ -297,6 +317,7 @@ describe('describeObjectMap', () => {
           }
         ],
         length: 7,
+        count: 1,
         keys: [
           'tagName',
           'attributes',
@@ -320,6 +341,7 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: false,
             optional: false,
+            count: 1,
             circular: false,
             isReference: false,
             isInstance: false,
@@ -333,6 +355,7 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: false,
             optional: false,
+            count: 1,
             circular: false,
             isReference: false,
             isInstance: false,
@@ -341,6 +364,7 @@ describe('describeObjectMap', () => {
           }
         ],
         length: 2,
+        count: 1,
         keys: ['style', 'className'],
         references: [],
         isArray: false,
@@ -379,6 +403,7 @@ describe('describeObjectMap', () => {
           value: [],
           nullable: false,
           optional: false,
+          count: 1,
           circular: false,
           isReference: false,
           isInstance: false,
@@ -392,6 +417,7 @@ describe('describeObjectMap', () => {
           value: [],
           nullable: false,
           optional: false,
+          count: 1,
           circular: false,
           isReference: false,
           isInstance: true,
@@ -400,6 +426,7 @@ describe('describeObjectMap', () => {
         }
       ],
       length: 2,
+      count: 1,
       keys: ['one', 'instance'],
       references: [],
       isArray: false,
@@ -420,6 +447,7 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: false,
             optional: false,
+            count: 4,
             circular: false,
             isReference: false,
             isInstance: false,
@@ -433,6 +461,7 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: true,
             optional: false,
+            count: 4,
             circular: true,
             isReference: true,
             isInstance: false,
@@ -446,6 +475,7 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: false,
             optional: false,
+            count: 4,
             circular: false,
             isReference: true,
             isInstance: false,
@@ -454,6 +484,7 @@ describe('describeObjectMap', () => {
           }
         ],
         length: 3,
+        count: 4,
         keys: ['name', 'parent', 'children'],
         references: [1, 2],
         isArray: false,
@@ -469,6 +500,7 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: false,
             optional: false,
+            count: 3,
             circular: true,
             isReference: true,
             isInstance: false,
@@ -477,6 +509,7 @@ describe('describeObjectMap', () => {
           }
         ],
         length: 1, // of the array nearest the start: this node's own children
+        count: 2,
         keys: [0],
         references: [0],
         isArray: true,
@@ -497,6 +530,7 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: false,
             optional: false,
+            count: 7,
             circular: false,
             isReference: false,
             isInstance: false,
@@ -510,6 +544,7 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: true,
             optional: false,
+            count: 7,
             circular: true,
             isReference: true,
             isInstance: false,
@@ -523,6 +558,7 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: false,
             optional: true,
+            count: 1,
             circular: false,
             isReference: true,
             isInstance: false,
@@ -536,6 +572,7 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: false,
             optional: true,
+            count: 1,
             circular: false,
             isReference: true,
             isInstance: false,
@@ -549,6 +586,7 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: false,
             optional: false,
+            count: 7,
             circular: false,
             isReference: true,
             isInstance: false,
@@ -557,6 +595,7 @@ describe('describeObjectMap', () => {
           }
         ],
         length: 5,
+        count: 7,
         keys: ['name', 'parent', 'body', 'head', 'children'],
         references: [1, 2, 3, 4],
         isArray: false,
@@ -572,6 +611,7 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: false,
             optional: false,
+            count: 6,
             circular: false,
             isReference: true,
             isInstance: false,
@@ -580,6 +620,7 @@ describe('describeObjectMap', () => {
           }
         ],
         length: 2,
+        count: 3,
         keys: [0],
         references: [0],
         isArray: true,
@@ -600,6 +641,7 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: false,
             optional: false,
+            count: 7,
             circular: false,
             isReference: false,
             isInstance: false,
@@ -613,6 +655,7 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: true,
             optional: false,
+            count: 7,
             circular: true,
             isReference: true,
             isInstance: false,
@@ -626,6 +669,7 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: false,
             optional: false,
+            count: 7,
             circular: false,
             isReference: true,
             isInstance: false,
@@ -639,6 +683,7 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: false,
             optional: true,
+            count: 1,
             circular: true,
             isReference: true,
             isInstance: false,
@@ -652,6 +697,7 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: false,
             optional: true,
+            count: 1,
             circular: false,
             isReference: true,
             isInstance: false,
@@ -660,6 +706,7 @@ describe('describeObjectMap', () => {
           }
         ],
         length: 5,
+        count: 7,
         keys: ['name', 'parent', 'children', 'body', 'head'],
         references: [1, 2, 3, 4],
         isArray: false,
@@ -675,6 +722,7 @@ describe('describeObjectMap', () => {
             value: [],
             nullable: false,
             optional: false,
+            count: 6,
             circular: true,
             isReference: true,
             isInstance: false,
@@ -683,6 +731,7 @@ describe('describeObjectMap', () => {
           }
         ],
         length: 2,
+        count: 3,
         keys: [0],
         references: [0],
         isArray: true,
@@ -840,9 +889,32 @@ describe('describeObjectMap; fields with several shapes (DNP-5)', () => {
     const list = length => Array.from({ length }, (_, i) => i % 2
       ? { type: 'push', commits: i, by: { id: i } }
       : { type: 'comment', body: null, by: { id: i, name: 'x' } })
-    const [listShape, ...shapes] = describeObjectMap(list(5000))
-    const [shortListShape, ...shortShapes] = describeObjectMap(list(4))
-    expect(shapes).toEqual(shortShapes)
-    expect(listShape).toEqual({ ...shortListShape, length: 5000 })
+    const withoutCounts = map => map.map(({ count, length, details, ...shape }) => ({ ...shape, details: details.map(({ count, ...detail }) => detail) }))
+    const map = describeObjectMap(list(5000))
+    expect(withoutCounts(map)).toEqual(withoutCounts(describeObjectMap(list(4))))
+    expect(map.map(({ count }) => count)).toEqual([1, 2500, 2500, 2500, 2500])
+  })
+})
+
+describe('describeObjectMap; counts (DNP-6)', () => {
+  const countsOf = ({ count, details }) => [count, Object.fromEntries(details.map(detail => [detail.key, detail.count]))]
+
+  test('a shape counts its objects, and each key the objects that have it', () => {
+    const [list, item] = describeObjectMap([{ id: 1, name: 'a' }, { id: 2 }, { id: 3, name: null }])
+    expect(countsOf(list)).toEqual([1, { 0: 3 }])
+    expect(countsOf(item)).toEqual([3, { id: 3, name: 2 }])
+    expect(item.details.map(({ optional }) => optional)).toEqual([false, true])
+  })
+
+  test("each shape of a field has its own counts; an array's count is its items, in every array of the field", () => {
+    const map = describeObjectMap([{ type: 'a', x: [1, 2] }, { type: 'a', x: [3] }, { type: 'b', y: 1 }])
+    expect(map.filter(({ isArray }) => !isArray).map(countsOf)).toEqual([[2, { type: 2, x: 2 }], [1, { type: 1, y: 1 }]])
+    expect(countsOf(map.filter(({ isArray }) => isArray)[1])).toEqual([2, { 0: 3 }])
+  })
+
+  test('an object that is reached twice, or contains itself, counts once', () => {
+    const owner = { id: 1 }
+    owner.self = owner
+    expect(countsOf(describeObjectMap({ one: owner, two: owner })[1])).toEqual([1, { id: 1, self: 1 }])
   })
 })

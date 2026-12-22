@@ -46,6 +46,7 @@ const assignDescriptor = (originalMap: descriptor, ...descriptors: Array<descrip
         : assignedDescriptor.length
       return assignedDescriptor
     })
+    assignedDescriptor.count += descriptor.count
     assignedDescriptor.keys = uniqueArray(assignedDescriptor.details.map(detail => detail.key))
     assignedDescriptor.references = uniqueArray(assignedDescriptor.details.filter(detail => detail.isReference).map(detail => detail.index))
     assignedDescriptor.isArray = assignedDescriptor.length

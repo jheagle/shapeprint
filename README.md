@@ -54,7 +54,21 @@ events[2].keys // ['type', 'body']
 
 A small object whose keys are in several shapes joins the one with the most keys.
 
+## Counts
+
+`count` on a shape is how many objects have it, and on a detail how many of those have the key. For an array, the detail
+counts the items.
+
+```javascript
+const people = describeObjectMap([{ id: 1, name: 'Ada' }, { id: 2 }, { id: 3, name: 'Alan' }])
+
+people[1].count // 3
+people[1].details[1] // { key: 'name', optional: true, count: 2, ... }
+```
+
+An object that is reached twice counts once. `assignDescriptor` adds the counts up, so a description can keep growing.
+
 ## Plans
 
-Next: how often each key appears, and the field that tells shapes apart. Later: value formats, `toJsonSchema()`, and
+Next: the field that tells shapes apart. Later: value formats, `toJsonSchema()`, and
 json-fs-query's `INFER SCHEMA`.

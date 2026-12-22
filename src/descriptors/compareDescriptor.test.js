@@ -1,5 +1,6 @@
 import compareDescriptor from './compareDescriptor'
 import describeObject from './describeObject'
+import describeObjectMap from './describeObjectMap'
 import descriptorSample from './samples/descriptor'
 
 describe('compareDescriptor; object-descriptors', () => {
@@ -118,5 +119,11 @@ describe('compareDescriptor; arrays of objects (DNP-4)', () => {
     map[0].details[0].value = []
     map[0].details[0].arrayReference = 0
     expect(compareDescriptor(map[0], map[0], map)).toBe(true)
+  })
+
+  test('counts make no difference', () => {
+    const [, many] = describeObjectMap([{ id: 1 }, { id: 2 }])
+    expect(many.count).toBe(2)
+    expect(compareDescriptor(many, describeObject({ id: 3 }))).toBe(true)
   })
 })

@@ -5,6 +5,8 @@ export type descriptorDetail = {
   value: Array<any>,
   nullable: boolean,
   optional: boolean,
+  /** How many of the shape's objects have this key; for an array, how many items there are in all. */
+  count: number,
   circular: boolean,
   isReference: boolean,
   isInstance: boolean,
@@ -19,6 +21,7 @@ const descriptorDetailSample: descriptorDetail = {
   value: [''],
   nullable: false,
   optional: false,
+  count: 1,
   circular: false,
   isReference: false,
   isInstance: false,

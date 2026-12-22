@@ -42,4 +42,12 @@ describe('assignDescriptor', () => {
         complete: true
       })
   })
+
+  test('adds the counts up, without changing the originals', () => {
+    const first = describeObject({ id: 1, name: 'a' })
+    const merged = assignDescriptor(first, describeObject({ id: 2 }), describeObject({ id: 3, tag: 'x' }))
+    expect(merged.count).toBe(3)
+    expect(merged.details.map(({ key, count, optional }) => [key, count, optional])).toEqual([['id', 3, false], ['name', 1, true], ['tag', 1, true]])
+    expect([first.count, first.details[0].count]).toEqual([1, 1])
+  })
 })
